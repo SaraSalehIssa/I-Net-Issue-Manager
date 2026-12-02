@@ -1,0 +1,778 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<div id="iss-app">
+<style>
+#iss-app{--ink:#17212b;--muted:#7d7d7d;--paper:#f1f8fa;--line:rgba(133,134,134,.32);--sheet:#fff;--signal:#006375;--signal-d:#004a58;--signal-l:#e3f1f4;--accent:#8ec7d2;--lime:#94c120;--light:#afcd55;--neutral:#858686;--amber:#f59e0b;--danger:#b10000;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--num:"Barlow Condensed","Arial Narrow",sans-serif;
+  font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.45;max-width:1240px;margin:28px auto 48px;padding:0 16px;}
+#iss-app *{box-sizing:border-box;}
+#iss-app .n{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+#iss-app a{color:var(--signal);}
+/* header */
+#iss-app .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;}
+#iss-app .hd h1{font-family:var(--num);font-weight:600;font-size:40px;line-height:1;margin:0;letter-spacing:.005em;}
+#iss-app .hd-act{display:flex;gap:8px;flex-wrap:wrap;}
+/* buttons */
+#iss-app .b{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:6px;padding:8px 14px;font:500 14px/1.2 var(--sans);cursor:pointer;text-decoration:none;}
+#iss-app .b:hover{border-color:var(--neutral);text-decoration:none;color:var(--ink);}
+#iss-app .b-pri{background:var(--signal);border-color:var(--signal);color:#fff;}
+#iss-app .b-pri:hover{background:var(--signal-d);border-color:var(--signal-d);color:#fff;}
+#iss-app .b-stop{background:var(--danger);border-color:var(--danger);color:#fff;}
+#iss-app .b-stop:hover{background:#8a0000;color:#fff;}
+#iss-app .b-quiet{border-color:transparent;background:none;color:var(--danger);}
+#iss-app .b-sm{padding:5px 10px;font-size:13px;}
+#iss-app .b[disabled]{opacity:.5;cursor:not-allowed;}
+#iss-app :focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
+/* status strip */
+#iss-app .strip{display:flex;flex-wrap:wrap;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+#iss-app .seg{flex:1 1 120px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border:0;border-right:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+#iss-app .seg:last-child{border-right:0;}
+#iss-app .seg:hover{background:var(--paper);}
+#iss-app .seg.on{background:var(--signal-l);box-shadow:inset 0 -3px 0 var(--signal);}
+#iss-app .seg-v{font-family:var(--num);font-weight:600;font-size:30px;line-height:1;}
+#iss-app .seg-l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;}
+#iss-app .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
+#iss-app .c-red{background:var(--danger);}#iss-app .c-orange{background:var(--amber);}#iss-app .c-yellow{background:var(--accent);}#iss-app .c-green{background:var(--lime);}#iss-app .c-grey{background:var(--neutral);}#iss-app .c-live{background:var(--signal);}
+/* panel */
+#iss-app .panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;}
+#iss-app .flt{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;padding:14px 14px 0;}
+#iss-app .flt2{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;padding:10px 14px 14px;align-items:end;}
+#iss-app .lbl{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px;font-weight:500;text-transform:none;letter-spacing:normal;}
+#iss-app input,#iss-app select,#iss-app textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:14px var(--sans);color:var(--ink);background:#fff;min-height:36px;}
+#iss-app input:focus,#iss-app select:focus,#iss-app textarea:focus{border-color:var(--signal);outline:none;box-shadow:0 0 0 3px var(--signal-l);}
+#iss-app input[disabled],#iss-app select[disabled]{background:var(--paper);color:var(--muted);}
+#iss-app input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--signal);cursor:pointer;}
+#iss-app .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap;}
+#iss-app .bar-l{display:flex;align-items:center;gap:8px;color:var(--muted);flex-wrap:wrap;}
+#iss-app .bar select{width:auto;}
+/* table */
+#iss-app .tw{overflow-x:auto;}
+#iss-app table.t{width:100%;border-collapse:collapse;}
+#iss-app .t th{position:sticky;top:0;background:var(--paper);text-align:left;font-size:12.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+#iss-app .t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+#iss-app .t tbody tr{cursor:pointer;}
+#iss-app .t tbody tr:hover{background:var(--paper);}
+#iss-app .t tbody tr.sel{background:var(--signal-l);}
+#iss-app .t td.r,#iss-app .t th.r{text-align:right;}
+#iss-app .subj{font-weight:600;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#iss-app .sub{font-size:12.5px;color:var(--muted);}
+#iss-app .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--paper);font-size:12px;color:var(--muted);}
+#iss-app .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;}
+#iss-app .p-red{background:#f8e5e5;color:var(--danger);}#iss-app .p-orange{background:#fef3dc;color:#8a5600;}#iss-app .p-yellow{background:#e8f4f6;color:#00505f;}#iss-app .p-green{background:#eff6dc;color:#4b6410;}#iss-app .p-grey{background:#f0f0f0;color:#5c5d5d;}
+#iss-app .tm{font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#iss-app .tm-live{color:var(--signal);font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+#iss-app .tm-none{color:var(--neutral);}
+#iss-app .pulse{animation:iss-pulse 1.6s ease-in-out infinite;}
+@keyframes iss-pulse{50%{opacity:.25}}
+#iss-app .msg{padding:40px 16px;text-align:center;color:var(--muted);}
+#iss-app .msg.err{color:var(--danger);}
+#iss-app .sk td div{height:12px;border-radius:4px;background:var(--signal-l);}
+#iss-app .more{display:flex;justify-content:center;padding:12px;}
+/* drawer */
+#iss-app .ov{position:fixed;inset:0;background:rgba(23,33,43,.38);z-index:1040;opacity:0;pointer-events:none;transition:opacity .2s;}
+#iss-app .ov.open{opacity:1;pointer-events:auto;}
+#iss-app .dr{position:fixed;top:0;right:0;height:100%;width:min(860px,100%);background:var(--sheet);z-index:1050;transform:translateX(100%);transition:transform .22s ease-out;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(23,33,43,.14);}
+#iss-app .dr.open{transform:none;}
+#iss-app .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 22px 12px;}
+#iss-app .dh h2{font-size:20px;margin:0;font-weight:600;line-height:1.25;}
+#iss-app .db{flex:1;overflow-y:auto;padding:0 22px 24px;}
+#iss-app .df{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--line);flex-wrap:wrap;}
+/* the timer: the one loud element */
+#iss-app .clock{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 22px 6px;padding:14px 18px;border-radius:10px;background:var(--paper);}
+#iss-app .clock.run{background:var(--signal);color:#fff;}
+#iss-app .clock-v{font-family:var(--num);font-weight:600;font-size:56px;line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+#iss-app .clock-s{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px;}
+#iss-app .clock.run .clock-s{color:var(--accent);}
+#iss-app .clock.run .dot{background:var(--lime);}
+/* form */
+#iss-app .sec{padding:16px 0;border-bottom:1px solid var(--line);}
+#iss-app .sec:last-child{border-bottom:0;}
+#iss-app .sec h3{font-size:15px;font-weight:600;margin:0 0 12px;}
+#iss-app .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
+#iss-app .fld.full{grid-column:1/-1;}
+#iss-app .fld.hide{display:none;}
+#iss-app .req:after{content:" *";color:var(--danger);}
+#iss-app .fld.bad input,#iss-app .fld.bad select,#iss-app .fld.bad .rte{border-color:var(--danger);}
+#iss-app .rte{border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:96px;background:#fff;overflow:auto;}
+#iss-app .hint{font-size:12.5px;color:var(--muted);margin-top:4px;}
+#iss-app .ct{width:100%;border-collapse:collapse;}
+#iss-app .ct th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:500;padding:6px;border-bottom:1px solid var(--line);}
+#iss-app .ct td{padding:4px;border-bottom:1px solid var(--line);}
+#iss-app .ct td.x{width:36px;text-align:center;}
+#iss-app .x button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;}
+#iss-app .x button:hover{color:var(--danger);}
+/* confirm + toast */
+#iss-app .mo{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1070;background:rgba(23,33,43,.45);padding:16px;}
+#iss-app .mo.open{display:flex;}
+#iss-app .mb{background:#fff;border-radius:10px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 40px rgba(23,33,43,.25);}
+#iss-app .mb h4{margin:0 0 8px;font-size:17px;font-weight:600;}
+#iss-app .mb p{margin:0 0 18px;color:var(--muted);}
+#iss-app .ma{display:flex;justify-content:flex-end;gap:8px;}
+#iss-app .ts{position:fixed;bottom:20px;right:20px;z-index:1080;display:flex;flex-direction:column;gap:8px;}
+#iss-app .toast{background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;max-width:360px;box-shadow:0 8px 20px rgba(0,0,0,.2);}
+#iss-app .toast.err{background:var(--danger);}
+#iss-app .toast.ok{background:var(--signal);}
+@media (prefers-reduced-motion:reduce){ #iss-app .pulse{animation:none;}#iss-app .dr,#iss-app .ov{transition:none;}}
+@media (max-width:900px){ #iss-app .flt,#iss-app .flt2{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){
+  #iss-app .hd h1{font-size:34px;}
+  #iss-app .seg{flex-basis:33%;border-bottom:1px solid var(--line);}
+  #iss-app .g{grid-template-columns:1fr;}
+  #iss-app .clock-v{font-size:44px;}
+  #iss-app .t thead{display:none;}
+  #iss-app .t,#iss-app .t tbody,#iss-app .t tr,#iss-app .t td{display:block;width:100%;}
+  #iss-app .t tr{padding:10px 12px;border-bottom:1px solid var(--line);}
+  #iss-app .t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:10px;text-align:left;}
+  #iss-app .t td[data-l]:before{content:attr(data-l);color:var(--muted);font-size:12.5px;}
+  #iss-app .subj{max-width:none;white-space:normal;}
+}
+</style>
+
+<div class="hd">
+  <h1>Issues</h1>
+  <div class="hd-act">
+    <a class="b" href="/desk#List/Issue/List">Open in Desk</a>
+    <button class="b b-pri" type="button" id="iss-new">New issue</button>
+  </div>
+</div>
+
+<div class="strip" id="iss-strip" role="group" aria-label="Filter by status"></div>
+
+<div class="panel">
+  <div class="flt">
+    <div><label class="lbl" for="iss-q">Search</label><input id="iss-q" type="search" placeholder="Subject or issue number"></div>
+    <div><label class="lbl" for="iss-fs">Status</label><select id="iss-fs"></select></div>
+    <div><label class="lbl" for="iss-fp">Priority</label><select id="iss-fp"></select></div>
+    <div><label class="lbl" for="iss-ft">Issue type</label><select id="iss-ft"></select></div>
+    <div><label class="lbl" for="iss-fg">Issue group</label><select id="iss-fg"></select></div>
+  </div>
+  <div class="flt2">
+    <div><label class="lbl" for="iss-fc">Customer</label><input id="iss-fc" list="iss-dl-fc" placeholder="Any customer" autocomplete="off"><datalist id="iss-dl-fc"></datalist></div>
+    <div><label class="lbl" for="iss-fte">Technician</label><input id="iss-fte" list="iss-dl-fte" placeholder="Any technician" autocomplete="off"><datalist id="iss-dl-fte"></datalist></div>
+    <div><label class="lbl" for="iss-ff">Opened from</label><input id="iss-ff" type="date"></div>
+    <div><label class="lbl" for="iss-fto">Opened to</label><input id="iss-fto" type="date"></div>
+    <div><button class="b" type="button" id="iss-clear">Clear filters</button></div>
+  </div>
+  <div class="bar">
+    <div class="bar-l" id="iss-bulk"></div>
+    <div class="bar-l"><label class="lbl" for="iss-sort" style="margin:0;">Sort by</label>
+      <select id="iss-sort">
+        <option value="modified desc">Last updated</option>
+        <option value="creation desc">Newest</option>
+        <option value="creation asc">Oldest</option>
+        <option value="posting_date desc">Posting date</option>
+        <option value="total_time_spent desc">Time spent</option>
+        <option value="subject asc">Subject</option>
+      </select></div>
+  </div>
+  <div class="tw">
+    <table class="t">
+      <thead><tr>
+        <th style="width:36px;"><input type="checkbox" id="iss-all" aria-label="Select all issues"></th>
+        <th>Subject</th><th>Status</th><th>Raised by</th><th>Issue type</th><th>Customer</th><th>Technician</th><th>Posting date</th><th class="r">Time</th>
+      </tr></thead>
+      <tbody id="iss-rows"></tbody>
+    </table>
+  </div>
+  <div class="more" id="iss-more" hidden><button class="b" type="button" id="iss-morebtn">Show more</button></div>
+</div>
+
+<div class="ov" id="iss-ov"></div>
+<aside class="dr" id="iss-dr" aria-hidden="true" aria-labelledby="iss-dtitle">
+  <div class="dh"><div><h2 id="iss-dtitle">New issue</h2><div class="sub" id="iss-dsub"></div></div>
+    <button class="b b-sm" type="button" id="iss-close" aria-label="Close">✕</button></div>
+  <div id="iss-clock"></div>
+  <div class="db" id="iss-dbody"></div>
+  <div class="df">
+    <button class="b b-quiet" type="button" id="iss-del" style="margin-right:auto;" hidden>Delete issue</button>
+    <a class="b" id="iss-desk" href="#" target="_blank" rel="noopener" hidden>Open in Desk</a>
+    <button class="b" type="button" id="iss-cancel">Close</button>
+    <button class="b b-pri" type="button" id="iss-save">Save</button>
+  </div>
+</aside>
+
+<div class="mo" id="iss-mo" role="dialog" aria-modal="true" aria-labelledby="iss-mt"><div class="mb">
+  <h4 id="iss-mt"></h4><p id="iss-mm"></p>
+  <div class="ma"><button class="b" type="button" id="iss-mno">Cancel</button><button class="b b-pri" type="button" id="iss-myes">Confirm</button></div>
+</div></div>
+<div class="ts" id="iss-ts" aria-live="polite"></div>
+
+<script>
+(function () {
+  var PAGE = 20;
+  var STATUSES = ['Open', 'Replied', 'Hold', 'Closed'];
+  var LIST_FIELDS = ['name', 'subject', 'status', 'priority', 'issue_type', 'issue_group', 'raised_by', 'customer', 'customer_name', 'technician', 'posting_date', 'opening_date', 'timer_started_on', 'total_time_spent', 'modified'];
+  /* Rules from the Issue-Client custom script */
+  var GROUP_RULES = { 'Site Visit': ['Contract', 'One time visit'], 'Remote Support': ['Contract', 'Email'] };
+  var PROJECT_REQ = ['Email / Web Support'];
+  var SERIAL_REQ = ['Hardware Support', 'Warranty'];
+
+  var S = { f: { status: 'Open' }, sort: 'modified desc', start: 0, rows: [], total: 0, sel: {}, lists: { priority: [], issue_type: [], issue_group: [] }, doc: null, dirty: false, busy: false, tz: null, meta: {} };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return s === undefined || s === null ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function enc(v) { return encodeURIComponent(typeof v === 'string' ? v : JSON.stringify(v)); }
+  function qs(o) { var p = [], k; for (k in o) { if (o.hasOwnProperty(k) && o[k] !== undefined && o[k] !== null) p.push(k + '=' + enc(o[k])); } return p.join('&'); }
+
+  /* ---------- API ---------- */
+  function errText(j, status) {
+    var out = [];
+    try {
+      if (j._server_messages) JSON.parse(j._server_messages).forEach(function (m) { try { m = JSON.parse(m); m = m.message || m; } catch (e) {} out.push(String(m).replace(/<[^>]+>/g, '')); });
+    } catch (e) {}
+    if (!out.length && j.exception) out.push(String(j.exception).split(':').slice(1).join(':') || j.exception);
+    if (!out.length && j.exc_type === 'TimestampMismatchError') out.push('Someone else changed this issue. Close it and open it again.');
+    if (!out.length && j.exc_type) out.push(j.exc_type);
+    if (!out.length) out.push(status === 403 ? 'You are not logged in, or you do not have access to issues.' : 'The server returned an error (' + status + ').');
+    return out.join(' ');
+  }
+  function api(method, url, body) {
+    var opt = { method: method, credentials: 'same-origin', headers: { 'Accept': 'application/json', 'X-Frappe-CSRF-Token': (window.frappe && window.frappe.csrf_token) || '', 'X-Requested-With': 'XMLHttpRequest' } };
+    if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(url, opt).then(function (r) {
+      return r.text().then(function (t) {
+        var j = {}; try { j = JSON.parse(t); } catch (e) {}
+        if (!r.ok || j.exc) { var er = new Error(errText(j, r.status)); er.status = r.status; throw er; }
+        return j;
+      });
+    });
+  }
+  function getList(dt, fields, filters, order, start, len) {
+    return api('GET', '/api/resource/' + encodeURIComponent(dt) + '?' + qs({ fields: fields, filters: filters || [], order_by: order || 'name asc', limit_start: String(start || 0), limit_page_length: String(len || 100) })).then(function (j) { return j.data || []; });
+  }
+  /* frappe.client.get_count breaks on v12 with list filters, so count with an aggregate */
+  function getCount(filters) {
+    return api('GET', '/api/resource/Issue?' + qs({ fields: ['count(name) as cnt'], filters: filters || [] })).then(function (j) { return (j.data && j.data[0] && j.data[0].cnt) || 0; });
+  }
+  function getValue(dt, name, fields) {
+    return api('GET', '/api/method/frappe.client.get_value?' + qs({ doctype: dt, filters: name, fieldname: fields })).then(function (j) { return j.message || {}; });
+  }
+
+  /* ---------- time (same logic as the desk timer) ---------- */
+  var tzFmt = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowWall() {
+    var d = new Date();
+    try {
+      if (!tzFmt) tzFmt = new Intl.DateTimeFormat('en-GB', { timeZone: S.tz || undefined, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+      var o = {};
+      tzFmt.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      return o.year + '-' + o.month + '-' + o.day + ' ' + (o.hour === '24' ? '00' : o.hour) + ':' + o.minute + ':' + o.second;
+    } catch (e) {
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+  }
+  function wallMs(s) {
+    var m = /^(\d+)-(\d+)-(\d+)[ T](\d+):(\d+):(\d+)/.exec(s || '');
+    return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN;
+  }
+  function elapsedSec(start) { var v = Math.floor((wallMs(nowWall()) - wallMs(start)) / 1000); return v > 0 ? v : 0; }
+  function hoursToSec(h) { return Math.round((parseFloat(h) || 0) * 3600); }
+  function dur(sec) { return pad(Math.floor(sec / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60); }
+  /* one ticker for every live clock on the page */
+  setInterval(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#iss-app [data-run]'), function (el) {
+      var base = parseInt(el.getAttribute('data-base') || '0', 10);
+      el.textContent = dur(base + elapsedSec(el.getAttribute('data-run')));
+    });
+  }, 1000);
+
+  /* ---------- toast + confirm ---------- */
+  function toast(msg, kind) {
+    var d = document.createElement('div');
+    d.className = 'toast' + (kind ? ' ' + kind : '');
+    d.textContent = msg;
+    $('iss-ts').appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, kind === 'err' ? 6000 : 3000);
+  }
+  var askCb = null;
+  function ask(title, msg, label, cb) {
+    $('iss-mt').textContent = title; $('iss-mm').textContent = msg; $('iss-myes').textContent = label;
+    askCb = cb; $('iss-mo').className = 'mo open'; $('iss-myes').focus();
+  }
+  function closeAsk() { $('iss-mo').className = 'mo'; askCb = null; }
+  $('iss-mno').onclick = closeAsk;
+  $('iss-myes').onclick = function () { var cb = askCb; closeAsk(); if (cb) cb(); };
+
+  /* ---------- formatting ---------- */
+  function indicator(d) {
+    if (d.status === 'Open') return { 'Low': 'yellow', 'Medium': 'orange', 'High': 'red' }[d.priority || 'Medium'] || 'red';
+    return d.status === 'Closed' ? 'green' : 'grey';
+  }
+  function fmtDate(v) {
+    if (!v) return '';
+    var p = String(v).split(' ')[0].split('-'); if (p.length < 3) return v;
+    return parseInt(p[2], 10) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+  function timeCell(d) {
+    var base = hoursToSec(d.total_time_spent);
+    if (d.timer_started_on) return '<span class="tm tm-live"><span class="dot c-live pulse" aria-hidden="true"></span><span data-run="' + esc(d.timer_started_on) + '" data-base="' + base + '">' + dur(base + elapsedSec(d.timer_started_on)) + '</span><span class="sub" style="font-family:var(--sans);font-size:12px;">running</span></span>';
+    return base ? '<span class="tm">' + dur(base) + '</span>' : '<span class="tm tm-none" aria-label="No time logged">–</span>';
+  }
+
+  /* ---------- link autocomplete ---------- */
+  function bindLink(input, dl, doctype, getFilters) {
+    var t = null;
+    function run() {
+      var params = { doctype: doctype, txt: input.value || '', page_length: '15' };
+      var f = getFilters ? getFilters() : null; if (f) params.filters = f;
+      api('GET', '/api/method/frappe.desk.search.search_link?' + qs(params)).then(function (j) {
+        dl.innerHTML = (j.results || j.message || []).map(function (r) { return '<option value="' + esc(r.value) + '">' + esc(r.description || '') + '</option>'; }).join('');
+      }).catch(function () {});
+    }
+    input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 250); });
+    input.addEventListener('focus', run);
+  }
+
+  /* ---------- filters ---------- */
+  function opts(sel, values, anyLabel, current) {
+    sel.innerHTML = (anyLabel !== null ? '<option value="">' + esc(anyLabel) + '</option>' : '') + values.map(function (v) { return '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  }
+  function buildFilters(skipStatus) {
+    var f = [], F = S.f, q = (F.q || '').trim();
+    if (!skipStatus && F.status) f.push(['status', '=', F.status]);
+    if (!skipStatus && F.running) f.push(['timer_started_on', 'is', 'set']);
+    if (F.priority) f.push(['priority', '=', F.priority]);
+    if (F.issue_type) f.push(['issue_type', '=', F.issue_type]);
+    if (F.issue_group) f.push(['issue_group', '=', F.issue_group]);
+    if (F.customer) f.push(['customer', '=', F.customer]);
+    if (F.technician) f.push(['technician', '=', F.technician]);
+    if (F.from) f.push(['opening_date', '>=', F.from]);
+    if (F.to) f.push(['opening_date', '<=', F.to]);
+    if (q) f.push(/^iss-/i.test(q) ? ['name', 'like', '%' + q + '%'] : ['subject', 'like', '%' + q + '%']);
+    return f;
+  }
+  function readFilters(keepRunning) {
+    S.f = { q: $('iss-q').value, status: $('iss-fs').value, priority: $('iss-fp').value, issue_type: $('iss-ft').value, issue_group: $('iss-fg').value, customer: $('iss-fc').value.trim(), technician: $('iss-fte').value.trim(), from: $('iss-ff').value, to: $('iss-fto').value, running: keepRunning ? S.f.running : false };
+    S.sort = $('iss-sort').value;
+  }
+  function onFilter() { readFilters(true); load(true); }
+  var qt = null;
+  $('iss-q').addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(onFilter, 300); });
+  ['iss-fp', 'iss-ft', 'iss-fg', 'iss-fc', 'iss-fte', 'iss-ff', 'iss-fto', 'iss-sort'].forEach(function (id) { $(id).addEventListener('change', onFilter); });
+  $('iss-fs').addEventListener('change', function () { readFilters(false); load(true); });
+  $('iss-clear').onclick = function () {
+    ['iss-q', 'iss-fs', 'iss-fp', 'iss-ft', 'iss-fg', 'iss-fc', 'iss-fte', 'iss-ff', 'iss-fto'].forEach(function (id) { $(id).value = ''; });
+    readFilters(false); load(true);
+  };
+  bindLink($('iss-fc'), $('iss-dl-fc'), 'Customer');
+  bindLink($('iss-fte'), $('iss-dl-fte'), 'User');
+
+  /* ---------- status strip ---------- */
+  function loadStrip() {
+    var base = buildFilters(true);
+    var calls = STATUSES.map(function (s) { return getCount(base.concat([['status', '=', s]])); });
+    calls.push(getCount(base.concat([['timer_started_on', 'is', 'set']])));
+    Promise.all(calls).then(function (c) {
+      var segs = [['Open', 'orange', c[0]], ['Replied', 'grey', c[1]], ['Hold', 'grey', c[2]], ['Closed', 'green', c[3]], ['running', 'live', c[4]]];
+      $('iss-strip').innerHTML = segs.map(function (s) {
+        var on = s[0] === 'running' ? !!S.f.running : (!S.f.running && S.f.status === s[0]);
+        return '<button type="button" class="seg' + (on ? ' on' : '') + '" data-k="' + s[0] + '" aria-pressed="' + on + '"><span class="seg-v">' + s[2] + '</span><span class="seg-l"><span class="dot c-' + s[1] + '"></span>' + (s[0] === 'running' ? 'Timer running' : s[0]) + '</span></button>';
+      }).join('');
+    }).catch(function () { $('iss-strip').innerHTML = ''; });
+  }
+  $('iss-strip').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.seg') : null; if (!b) return;
+    var k = b.getAttribute('data-k');
+    $('iss-fs').value = k === 'running' ? '' : k;
+    readFilters(false); S.f.running = k === 'running'; load(true);
+  });
+
+  /* ---------- list ---------- */
+  function load(reset) {
+    if (reset) {
+      S.start = 0; S.rows = []; S.sel = {}; loadStrip();
+      var r = '', i; for (i = 0; i < 5; i++) r += '<tr class="sk"><td></td><td><div style="width:70%"></div></td><td><div style="width:50%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:50%"></div></td><td><div style="width:40%;margin-left:auto"></div></td></tr>';
+      $('iss-rows').innerHTML = r;
+    }
+    var filters = buildFilters(false);
+    Promise.all([getList('Issue', LIST_FIELDS, filters, S.sort, S.start, PAGE), reset ? getCount(filters) : Promise.resolve(S.total)]).then(function (res) {
+      S.rows = S.rows.concat(res[0]); S.total = res[1]; S.start += res[0].length;
+      renderRows();
+    }).catch(function (e) {
+      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg err">' + esc(e.message) + (e.status === 403 ? ' <a href="/login?redirect-to=' + encodeURIComponent(location.pathname) + '">Log in</a>' : '') + '</td></tr>';
+      $('iss-bulk').textContent = ''; $('iss-more').hidden = true;
+    });
+  }
+  function renderRows() {
+    if (!S.rows.length) {
+      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg">No issues match these filters. <a href="#" id="iss-empty-new">Create an issue</a> or clear the filters.</td></tr>';
+      $('iss-empty-new').onclick = function (e) { e.preventDefault(); openDoc(null); };
+    } else {
+      $('iss-rows').innerHTML = S.rows.map(function (d) {
+        var c = indicator(d), sel = S.sel[d.name];
+        return '<tr data-n="' + esc(d.name) + '"' + (sel ? ' class="sel"' : '') + '>' +
+          '<td><input type="checkbox" class="ck" aria-label="Select ' + esc(d.name) + '"' + (sel ? ' checked' : '') + '></td>' +
+          '<td data-l="Subject"><div><div class="subj" title="' + esc(d.subject) + '">' + esc(d.subject) + '</div><div class="sub">' + esc(d.name) + (d.issue_group ? '<span class="tag">' + esc(d.issue_group) + '</span>' : '') + '</div></div></td>' +
+          '<td data-l="Status"><span class="pill p-' + c + '"><span class="dot c-' + c + '"></span>' + esc(d.status) + (d.status === 'Open' ? ' (' + esc(d.priority || 'Medium') + ')' : '') + '</span></td>' +
+          '<td data-l="Raised by">' + esc(d.raised_by) + '</td>' +
+          '<td data-l="Issue type">' + esc(d.issue_type) + '</td>' +
+          '<td data-l="Customer">' + esc(d.customer_name || d.customer) + '</td>' +
+          '<td data-l="Technician">' + esc(d.technician) + '</td>' +
+          '<td data-l="Posting date">' + esc(fmtDate(d.posting_date || d.opening_date)) + '</td>' +
+          '<td data-l="Time" class="r">' + timeCell(d) + '</td></tr>';
+      }).join('');
+    }
+    $('iss-more').hidden = S.rows.length >= S.total;
+    renderBulk();
+  }
+  function renderBulk() {
+    var n = Object.keys(S.sel).length;
+    $('iss-all').checked = n > 0 && n === S.rows.length;
+    if (!n) { $('iss-bulk').innerHTML = '<span>Showing ' + S.rows.length + ' of ' + S.total + '</span>'; return; }
+    $('iss-bulk').innerHTML = '<span><b>' + n + '</b> selected</span>' +
+      '<button type="button" class="b b-sm" data-st="Open">Set as Open</button>' +
+      '<button type="button" class="b b-sm" data-st="Closed">Set as Closed</button>' +
+      '<button type="button" class="b b-sm" data-st="">Clear selection</button>';
+  }
+  $('iss-bulk').addEventListener('click', function (e) {
+    var b = e.target; if (!b.hasAttribute || !b.hasAttribute('data-st')) return;
+    var st = b.getAttribute('data-st'), names = Object.keys(S.sel);
+    if (!st) { S.sel = {}; renderRows(); return; }
+    ask('Set ' + names.length + (names.length === 1 ? ' issue' : ' issues') + ' as ' + st + '?', 'Their status changes to ' + st + '. Running timers are not stopped by bulk changes.', 'Set as ' + st, function () {
+      api('POST', '/api/method/erpnext.support.doctype.issue.issue.set_multiple_status', { names: JSON.stringify(names), status: st })
+        .then(function () { toast('Set ' + names.length + ' as ' + st, 'ok'); load(true); })
+        .catch(function (er) { toast(er.message, 'err'); });
+    });
+  });
+  $('iss-all').onchange = function () { S.sel = {}; if (this.checked) S.rows.forEach(function (d) { S.sel[d.name] = 1; }); renderRows(); };
+  $('iss-rows').addEventListener('click', function (e) {
+    var tr = e.target.closest ? e.target.closest('tr[data-n]') : null; if (!tr) return;
+    var n = tr.getAttribute('data-n');
+    if (e.target.className === 'ck') { if (e.target.checked) S.sel[n] = 1; else delete S.sel[n]; tr.className = e.target.checked ? 'sel' : ''; renderBulk(); return; }
+    openDoc(n);
+  });
+  $('iss-morebtn').onclick = function () { load(false); };
+
+  /* ---------- form spec: [fieldname, label, type, options] ---------- */
+  var SECTIONS = [
+    ['Issue', [
+      ['posting_date', 'Posting date', 'date'], ['subject', 'Subject', 'data', { reqd: 1 }],
+      ['customer', 'Customer', 'link', { dt: 'Customer', reqd: 1 }], ['customer_name', 'Customer name', 'ro'],
+      ['issue_type', 'Issue type', 'select', { reqd: 1 }], ['issue_group', 'Issue group', 'select'],
+      ['priority', 'Priority', 'select'], ['status', 'Status', 'select'],
+      ['raised_by', 'Raised by (email)', 'data', { type: 'email' }], ['technician', 'Technician', 'link', { dt: 'User' }],
+      ['completed_by', 'Completed by', 'link', { dt: 'User' }], ['project', 'Project', 'link', { dt: 'Project', hint: 'Only projects of the selected customer' }],
+      ['contract', 'Contract', 'link', { dt: 'Contract' }], ['company', 'Company', 'link', { dt: 'Company' }],
+      ['issue_split_from', 'Split from issue', 'ro']
+    ]],
+    ['Device', [
+      ['serial_no', 'Serial no', 'link', { dt: 'Serial No' }], ['maintenance_status', 'Maintenance status', 'ro'],
+      ['item_code', 'Item code', 'link', { dt: 'Item' }], ['item_name', 'Item name', 'data'],
+      ['item_model', 'Item model', 'data']
+    ]],
+    ['Description and customer information', [['description', '', 'html', { full: 1 }]]],
+    ['Maintenance', [
+      ['maintenance', 'Maintenance', 'text', { full: 1 }], ['maintenance_cost', 'Maintenance cost', 'float'], ['delivered_date', 'Delivered date', 'date'],
+      ['accessories', 'Accessories', 'table', { full: 1, cols: [['accessories', 'Accessory', 'data']] }]
+    ]],
+    ['Items', [['items', '', 'table', { full: 1, cols: [['item_code', 'Item code', 'link', 'Item'], ['item_name', 'Item name', 'data'], ['qty', 'Qty', 'float'], ['uom', 'UOM', 'link', 'UOM']] }]]],
+    ['Resolution', [
+      ['resolution_details', 'Resolution details', 'html', { full: 1 }],
+      ['opening_date', 'Opening date', 'ro'], ['opening_time', 'Opening time', 'ro'],
+      ['first_responded_on', 'First responded on', 'ro'], ['resolution_date', 'Resolution date', 'ro']
+    ]],
+    ['Service level agreement', [
+      ['service_level_agreement', 'Agreement', 'ro'], ['agreement_fulfilled', 'Fulfilled', 'ro'],
+      ['response_by', 'Response by', 'ro'], ['resolution_by', 'Resolution by', 'ro']
+    ], function (d) { return !!d.service_level_agreement; }]
+  ];
+  var FIELD = {};
+  SECTIONS.forEach(function (s) { s[1].forEach(function (f) { FIELD[f[0]] = f; }); });
+
+  function fid(fn) { return 'iss-f-' + fn; }
+  function fieldHtml(f, d) {
+    var fn = f[0], lbl = f[1], t = f[2], o = f[3] || {}, v = d[fn], h, id = fid(fn);
+    if (v === undefined || v === null) v = '';
+    if (t === 'table') return '<div class="fld full" id="iss-w-' + fn + '">' + (lbl ? '<span class="lbl">' + esc(lbl) + '</span>' : '') + '<div id="' + id + '"></div></div>';
+    if (t === 'ro') h = '<input id="' + id + '" value="' + esc(/date/.test(fn) && String(v).length <= 10 ? fmtDate(v) : v) + '" disabled>';
+    else if (t === 'select') h = '<select id="' + id + '"></select>';
+    else if (t === 'html') h = '<div class="rte" id="' + id + '" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(lbl || 'Text') + '"></div>';
+    else if (t === 'text') h = '<textarea id="' + id + '" rows="3">' + esc(v) + '</textarea>';
+    else if (t === 'link') h = '<input id="' + id + '" list="' + id + '-dl" value="' + esc(v) + '" autocomplete="off"><datalist id="' + id + '-dl"></datalist>';
+    else h = '<input id="' + id + '" type="' + (t === 'date' ? 'date' : t === 'float' ? 'number' : (o.type || 'text')) + '"' + (t === 'float' ? ' step="any"' : '') + ' value="' + esc(v) + '">';
+    return '<div class="fld' + (o.full ? ' full' : '') + '" id="iss-w-' + fn + '">' + (lbl ? '<label class="lbl' + (o.reqd ? ' req' : '') + '" for="' + id + '">' + esc(lbl) + '</label>' : '') + h + (o.hint ? '<div class="hint">' + esc(o.hint) + '</div>' : '') + '</div>';
+  }
+  function val(fn) {
+    var el = $(fid(fn)); if (!el) return S.doc ? S.doc[fn] : undefined;
+    return el.getAttribute('contenteditable') ? el.innerHTML : el.value;
+  }
+  function setVal(fn, v) { var el = $(fid(fn)); if (el) el.value = v; S.doc[fn] = v; }
+
+  function renderForm() {
+    var d = S.doc;
+    $('iss-dbody').innerHTML = SECTIONS.map(function (s) {
+      if (s[2] && !s[2](d)) return '';
+      return '<section class="sec"><h3>' + esc(s[0]) + '</h3><div class="g">' + s[1].map(function (f) { return fieldHtml(f, d); }).join('') + '</div></section>';
+    }).join('');
+    $(fid('description')).innerHTML = d.description || '';
+    $(fid('resolution_details')).innerHTML = d.resolution_details || '';
+    opts($(fid('issue_type')), S.lists.issue_type, '', d.issue_type || '');
+    opts($(fid('priority')), S.lists.priority, '', d.priority || '');
+    opts($(fid('status')), STATUSES, null, d.status || 'Open');
+    ['customer', 'technician', 'completed_by', 'contract', 'company', 'serial_no', 'item_code'].forEach(function (fn) { bindLink($(fid(fn)), $(fid(fn) + '-dl'), FIELD[fn][3].dt); });
+    bindLink($(fid('project')), $(fid('project') + '-dl'), 'Project', function () { return { customer: val('customer') || '' }; });
+    renderTable('accessories'); renderTable('items');
+    applyRules(false);
+
+    function on(fn, cb) { $(fid(fn)).addEventListener('change', cb); }
+    on('issue_type', function () { applyRules(true); });
+    on('customer', function () {
+      if (val('project')) setVal('project', '');
+      if (!val('customer')) { setVal('customer_name', ''); return; }
+      getValue('Customer', val('customer'), ['customer_name']).then(function (m) { setVal('customer_name', m.customer_name || ''); }).catch(function () {});
+    });
+    on('raised_by', function () { setVal('technician', val('raised_by') || ''); });
+    on('status', renderClock);
+    bindFetches();
+    $('iss-dbody').oninput = $('iss-dbody').onchange = function () { S.dirty = true; toggleDeps(); };
+    if (val('raised_by') && !val('technician')) setVal('technician', val('raised_by'));
+    S.dirty = false;
+  }
+  function onMaintenance() {
+    var sel = $(fid('issue_group'));
+    if (val('maintenance_status') !== 'Under Warranty' || !sel || S.lists.issue_group.indexOf('Warranty') < 0) return;
+    if (!Array.prototype.some.call(sel.options, function (o) { return o.value === 'Warranty'; })) { var op = document.createElement('option'); op.value = op.textContent = 'Warranty'; sel.appendChild(op); }
+    sel.value = 'Warranty';
+  }
+  function setReq(fn, on) {
+    var w = $('iss-w-' + fn); if (!w) return;
+    w.querySelector('label').className = 'lbl' + (on ? ' req' : '');
+    w.setAttribute('data-req', on ? '1' : '');
+  }
+  /* ---------- Depends On + Fetch From, read from the Issue doctype ---------- */
+  function liveDoc() {
+    var d = {}, k;
+    for (k in S.doc) if (S.doc.hasOwnProperty(k)) d[k] = S.doc[k];
+    Object.keys(FIELD).forEach(function (fn) { var t = FIELD[fn][2]; if (t !== 'table' && t !== 'ro' && $(fid(fn))) d[fn] = val(fn); });
+    d.__islocal = S.doc.name ? 0 : 1;
+    return d;
+  }
+  function dependsOk(dep, doc) {
+    if (!dep) return true;
+    try {
+      /* same rule as desk: "eval:<js>" or a plain fieldname that must be truthy */
+      return dep.indexOf('eval:') === 0 ? !!(new Function('doc', 'parent', 'return (' + dep.slice(5) + ');'))(doc, doc) : !!doc[dep];
+    } catch (e) { return true; }
+  }
+  /* shortcut: only field-level depends_on; a rule on a Section/Column Break is ignored, add it if one ever hides a field that has no rule of its own */
+  function toggleDeps() {
+    var d = liveDoc();
+    Object.keys(FIELD).forEach(function (fn) {
+      var w = $('iss-w-' + fn), m = S.meta[fn];
+      if (w) w.className = w.className.replace(' hide', '') + (m && !dependsOk(m.dep, d) ? ' hide' : '');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#iss-dbody .sec'), function (s) { s.hidden = !s.querySelector('.fld:not(.hide)'); });
+  }
+  function bindFetches() {
+    var by = {};
+    Object.keys(S.meta).forEach(function (fn) {
+      var p = (S.meta[fn].fetch || '').split('.');
+      if (p.length === 2 && FIELD[fn] && $(fid(p[0]))) (by[p[0]] = by[p[0]] || []).push({ to: fn, from: p[1], ifEmpty: S.meta[fn].ifEmpty });
+    });
+    Object.keys(by).forEach(function (src) {
+      $(fid(src)).addEventListener('change', function () {
+        var v = val(src), list = by[src], dt = S.meta[src] && S.meta[src].opts;
+        if (!v || !dt) { list.forEach(function (x) { if (!x.ifEmpty) setVal(x.to, ''); }); toggleDeps(); return; }
+        getValue(dt, v, list.map(function (x) { return x.from; })).then(function (r) {
+          list.forEach(function (x) { if (!x.ifEmpty || !val(x.to)) setVal(x.to, r[x.from] === null || r[x.from] === undefined ? '' : r[x.from]); });
+          onMaintenance(); toggleDeps();
+        }).catch(function () {});
+      });
+    });
+  }
+  /* Issue-Client: issue type decides the allowed groups and the required fields */
+  function applyRules(typeChanged) {
+    var t = val('issue_type'), sel = $(fid('issue_group')), cur = sel.value || S.doc.issue_group || '';
+    var allowed = GROUP_RULES[t];
+    var list = allowed ? S.lists.issue_group.filter(function (g) { return allowed.some(function (a) { return a.toLowerCase() === g.toLowerCase(); }); }) : S.lists.issue_group;
+    if (typeChanged && (!allowed || list.indexOf(cur) < 0)) cur = '';
+    opts(sel, list, '', cur);
+    setReq('issue_group', !!allowed);
+    setReq('project', PROJECT_REQ.indexOf(t) > -1);
+    setReq('serial_no', SERIAL_REQ.indexOf(t) > -1);
+    onMaintenance(); toggleDeps();
+  }
+
+  /* ---------- child tables ---------- */
+  function renderTable(fn) {
+    var cols = FIELD[fn][3].cols, rows = S.doc[fn] || (S.doc[fn] = []), box = $(fid(fn));
+    var h = '<table class="ct"><thead><tr>' + cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '<th><span hidden>Remove</span></th></tr></thead><tbody>';
+    if (!rows.length) h += '<tr><td colspan="' + (cols.length + 1) + '" class="sub" style="padding:10px 6px;">No rows yet.</td></tr>';
+    rows.forEach(function (r, i) {
+      h += '<tr>' + cols.map(function (c) {
+        var v = r[c[0]], id = 'iss-c-' + fn + '-' + i + '-' + c[0], at = ' data-i="' + i + '" data-c="' + c[0] + '" aria-label="' + esc(c[1]) + ' row ' + (i + 1) + '"';
+        if (v === undefined || v === null) v = '';
+        if (c[2] === 'ro') return '<td><input id="' + id + '" value="' + esc(v) + '" disabled aria-label="' + esc(c[1]) + '"></td>';
+        if (c[2] === 'link') return '<td><input id="' + id + '"' + at + ' list="' + id + '-dl" value="' + esc(v) + '" autocomplete="off"><datalist id="' + id + '-dl"></datalist></td>';
+        return '<td><input id="' + id + '"' + at + (c[2] === 'float' ? ' type="number" step="any"' : '') + ' value="' + esc(v) + '"></td>';
+      }).join('') + '<td class="x"><button type="button" data-rm="' + i + '" aria-label="Remove row ' + (i + 1) + '">×</button></td></tr>';
+    });
+    box.innerHTML = h + '</tbody></table><div style="margin-top:8px;"><button type="button" class="b b-sm" data-add="1">Add row</button></div>';
+    cols.forEach(function (c) {
+      if (c[2] === 'link') rows.forEach(function (r, i) { var id = 'iss-c-' + fn + '-' + i + '-' + c[0]; bindLink($(id), $(id + '-dl'), c[3]); });
+    });
+    box.onclick = function (e) {
+      if (e.target.getAttribute('data-add')) { rows.push(fn === 'items' ? { qty: 1 } : {}); S.dirty = true; renderTable(fn); }
+      else if (e.target.getAttribute('data-rm') !== null) { rows.splice(parseInt(e.target.getAttribute('data-rm'), 10), 1); S.dirty = true; renderTable(fn); }
+    };
+    box.onchange = function (e) {
+      var t = e.target, c = t.getAttribute('data-c'); if (!c) return;
+      var r = rows[parseInt(t.getAttribute('data-i'), 10)];
+      r[c] = t.type === 'number' ? (parseFloat(t.value) || 0) : t.value;
+      if (fn === 'items' && c === 'item_code') onItemCode(r);
+    };
+  }
+  /* Issue-Client: picking an item fills name, description, stock UOM, factor 1, qty 1 */
+  function onItemCode(r) {
+    if (!r.item_code) { r.item_name = ''; r.description = ''; r.uom = ''; r.conversion_factor = 0; renderTable('items'); return; }
+    getValue('Item', r.item_code, ['item_name', 'description', 'stock_uom']).then(function (m) {
+      r.item_name = m.item_name || ''; r.description = m.description || m.item_name || ''; r.uom = m.stock_uom || ''; r.conversion_factor = 1; r.qty = 1;
+      renderTable('items');
+    }).catch(function () {});
+  }
+
+  /* ---------- timer band ---------- */
+  function renderClock() {
+    var d = S.doc, box = $('iss-clock');
+    if (!d || !d.name) { box.innerHTML = ''; return; }
+    var base = hoursToSec(d.total_time_spent), run = d.timer_started_on, closed = (val('status') || d.status) === 'Closed', h;
+    if (run) {
+      h = '<div class="clock run"><div><div class="clock-v" data-run="' + esc(run) + '" data-base="0" aria-live="off">' + dur(elapsedSec(run)) + '</div>' +
+        '<div class="clock-s"><span class="dot pulse" aria-hidden="true"></span>This session. Total <span class="n" data-run="' + esc(run) + '" data-base="' + base + '">' + dur(base + elapsedSec(run)) + '</span></div></div>' +
+        '<button type="button" class="b b-stop" id="iss-timer">Stop timer</button></div>';
+    } else {
+      h = '<div class="clock"><div><div class="clock-v">' + dur(base) + '</div><div class="clock-s">' + (base ? 'Total time spent' : 'No time logged yet') + '</div></div>' +
+        (closed ? '<span class="sub">Closed issues cannot start a timer.</span>' : '<button type="button" class="b b-pri" id="iss-timer">Start timer</button>') + '</div>';
+    }
+    box.innerHTML = h;
+    var b = $('iss-timer');
+    if (b) b.onclick = function () {
+      if (run) save({ total_time_spent: (parseFloat(d.total_time_spent) || 0) + elapsedSec(run) / 3600, timer_started_on: null }, 'Timer stopped');
+      else save({ timer_started_on: nowWall() }, 'Timer started');
+    };
+  }
+
+  /* ---------- drawer ---------- */
+  function setHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { location.hash = h || ''; } }
+  function showDrawer(on) {
+    $('iss-dr').className = 'dr' + (on ? ' open' : ''); $('iss-ov').className = 'ov' + (on ? ' open' : '');
+    $('iss-dr').setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  function openDoc(name) {
+    showDrawer(true);
+    $('iss-del').hidden = $('iss-desk').hidden = !name;
+    if (!name) {
+      var t = nowWall().split(' ')[0];
+      S.doc = { doctype: 'Issue', status: 'Open', posting_date: t, accessories: [], items: [] };
+      $('iss-dtitle').textContent = 'New issue'; $('iss-dsub').textContent = 'Fill in the subject, customer and issue type, then save.';
+      setHash('new'); renderForm(); renderClock();
+      setTimeout(function () { $(fid('subject')).focus(); }, 250);
+      return;
+    }
+    $('iss-dtitle').textContent = name; $('iss-dsub').textContent = 'Loading…'; $('iss-clock').innerHTML = '';
+    $('iss-dbody').innerHTML = '<div class="msg">Loading issue…</div>';
+    setHash('issue=' + encodeURIComponent(name));
+    return api('GET', '/api/resource/Issue/' + encodeURIComponent(name)).then(function (j) {
+      S.doc = j.data;
+      $('iss-dtitle').textContent = S.doc.subject || name;
+      $('iss-dsub').textContent = name + ', opened ' + fmtDate(S.doc.opening_date);
+      $('iss-desk').href = '/desk#Form/Issue/' + encodeURIComponent(name);
+      renderForm(); renderClock();
+    }).catch(function (e) { $('iss-dbody').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; $('iss-dsub').textContent = ''; });
+  }
+  function closeDrawer(force) {
+    if (S.dirty && !force) { ask('Discard your changes?', 'This issue has changes that are not saved.', 'Discard changes', function () { closeDrawer(true); }); return; }
+    S.dirty = false; showDrawer(false); setHash('');
+  }
+  $('iss-new').onclick = function () { openDoc(null); };
+  $('iss-close').onclick = $('iss-cancel').onclick = $('iss-ov').onclick = function () { closeDrawer(false); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if ($('iss-mo').className === 'mo open') closeAsk(); else if ($('iss-dr').className === 'dr open') closeDrawer(false);
+  });
+
+  /* ---------- save ---------- */
+  function collect() {
+    var d = S.doc, out = {};
+    SECTIONS.forEach(function (s) {
+      if (s[2] && !s[2](d)) return;
+      s[1].forEach(function (f) {
+        var fn = f[0], t = f[2], v; if (t === 'ro' || t === 'table') return;
+        v = val(fn);
+        if (t === 'float') v = parseFloat(v) || 0;
+        if (t === 'html' && v.replace(/<br\s*\/?>|&nbsp;|\s/g, '') === '') v = '';
+        if (v === '' && (t === 'date' || t === 'link' || t === 'select')) v = null;
+        out[fn] = v;
+      });
+    });
+    out.accessories = (d.accessories || []).filter(function (r) { return r.accessories; });
+    out.items = (d.items || []).filter(function (r) { return r.item_code; }).map(function (r) {
+      if (!r.description) r.description = r.item_name || r.item_code;
+      if (!r.conversion_factor) r.conversion_factor = 1;
+      return r;
+    });
+    return out;
+  }
+  function validate(data) {
+    var miss = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#iss-dbody .fld.bad'), function (w) { w.className = w.className.replace(' bad', ''); });
+    Object.keys(FIELD).forEach(function (fn) {
+      var f = FIELD[fn], w = $('iss-w-' + fn);
+      if (w && w.className.indexOf(' hide') < 0 && ((f[3] && f[3].reqd) || w.getAttribute('data-req') === '1') && !data[fn]) { miss.push(f[1]); w.className += ' bad'; }
+    });
+    if (data.raised_by && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.raised_by)) { miss.push('a valid email in Raised by'); $('iss-w-raised_by').className += ' bad'; }
+    data.items.forEach(function (r, i) { if (!(r.qty > 0)) miss.push('Qty in item row ' + (i + 1)); if (!r.uom) miss.push('UOM in item row ' + (i + 1)); });
+    return miss;
+  }
+  /* extra: timer fields from Start or Stop; null for the Save button */
+  function save(extra, okMsg) {
+    if (!S.doc || S.busy) return;
+    var data = collect(), miss = validate(data), k;
+    if (miss.length) { toast('Fill in ' + miss.join(', ') + ' first.', 'err'); return; }
+    for (k in extra) if (extra.hasOwnProperty(k)) data[k] = extra[k];
+    /* Issue-Client: closing the issue stops a running timer */
+    if (!extra && data.status === 'Closed' && S.doc.timer_started_on) {
+      data.total_time_spent = (parseFloat(S.doc.total_time_spent) || 0) + elapsedSec(S.doc.timer_started_on) / 3600;
+      data.timer_started_on = null;
+    }
+    var isNew = !S.doc.name, btns = [$('iss-save'), $('iss-timer')];
+    S.busy = true; btns.forEach(function (b) { if (b) b.disabled = true; });
+    var req = isNew ? api('POST', '/api/resource/Issue', (data.doctype = 'Issue', data))
+      : api('PUT', '/api/resource/Issue/' + encodeURIComponent(S.doc.name), (data.modified = S.doc.modified, data));
+    req.then(function (j) {
+      toast(okMsg || (isNew ? 'Created ' : 'Saved ') + j.data.name, 'ok');
+      S.dirty = false; S.busy = false; load(true); return openDoc(j.data.name);
+    }).catch(function (e) {
+      S.busy = false; btns.forEach(function (b) { if (b) b.disabled = false; });
+      toast(e.message, 'err');
+    });
+  }
+  $('iss-save').onclick = function () { save(null); };
+  $('iss-del').onclick = function () {
+    var n = S.doc && S.doc.name; if (!n) return;
+    ask('Delete ' + n + '?', 'The issue is deleted permanently. This cannot be undone.', 'Delete issue', function () {
+      api('DELETE', '/api/resource/Issue/' + encodeURIComponent(n)).then(function () { toast('Deleted ' + n, 'ok'); closeDrawer(true); load(true); }).catch(function (e) { toast(e.message, 'err'); });
+    });
+  };
+
+  /* ---------- start ---------- */
+  function names(dt) { return getList(dt, ['name'], [], 'name asc', 0, 200).then(function (r) { return r.map(function (x) { return x.name; }); }).catch(function () { return []; }); }
+  var tzReq = api('GET', '/api/method/frappe.client.get_time_zone').then(function (j) { S.tz = (j.message && j.message.time_zone) || null; }).catch(function () {});
+  var metaReq = api('GET', '/api/method/frappe.desk.form.load.getdoctype?doctype=Issue').then(function (j) {
+    (j.docs && j.docs[0] ? j.docs[0].fields : []).forEach(function (f) {
+      if (f.depends_on || f.fetch_from || f.fieldtype === 'Link') S.meta[f.fieldname] = { dep: f.depends_on, fetch: f.fetch_from, ifEmpty: f.fetch_if_empty, opts: f.options };
+    });
+  }).catch(function () {});
+  Promise.all([names('Issue Priority'), names('Issue Type'), names('Issue Group'), tzReq, metaReq]).then(function (r) {
+    S.lists.priority = r[0]; S.lists.issue_type = r[1]; S.lists.issue_group = r[2];
+    opts($('iss-fs'), STATUSES, 'All statuses', S.f.status);
+    opts($('iss-fp'), r[0], 'Any priority'); opts($('iss-ft'), r[1], 'Any type'); opts($('iss-fg'), r[2], 'Any group');
+    load(true);
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (h === 'new') openDoc(null); else if (h.indexOf('issue=') === 0) openDoc(h.slice(6));
+  });
+})();
+</script>
+</div>
