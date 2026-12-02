@@ -167,7 +167,7 @@ html.iss-dark body{background:#0b1519;}
   </div>
   <div class="bar">
     <div class="bar-l" id="iss-bulk"></div>
-    <div class="bar-l"><label class="lbl" for="iss-sort" style="margin:0;" data-t="Sort by">Sort by</label>
+    <div class="bar-l"><button class="b b-sm" type="button" id="iss-xlsx" data-t="Download Excel">Download Excel</button><label class="lbl" for="iss-sort" style="margin:0;" data-t="Sort by">Sort by</label>
       <select id="iss-sort">
         <option value="modified desc" data-t="Last updated">Last updated</option>
         <option value="creation desc" data-t="Newest">Newest</option>
@@ -198,6 +198,8 @@ html.iss-dark body{background:#0b1519;}
   <div class="df">
     <button class="b b-quiet push" type="button" id="iss-del" data-t="Delete issue" hidden>Delete issue</button>
     <a class="b" id="iss-desk" href="#" target="_blank" rel="noopener" data-t="Open in Desk" hidden>Open in Desk</a>
+    <a class="b" id="iss-print" href="#" target="_blank" rel="noopener" data-t="Print" hidden>Print</a>
+    <a class="b" id="iss-pdf" href="#" data-t="Download PDF" hidden>Download PDF</a>
     <button class="b" type="button" id="iss-cancel" data-t="Close">Close</button>
     <button class="b b-pri" type="button" id="iss-save" data-t="Save">Save</button>
   </div>
@@ -219,7 +221,7 @@ html.iss-dark body{background:#0b1519;}
   var PROJECT_REQ = ['Email / Web Support'];
   var SERIAL_REQ = ['Hardware Support', 'Warranty'];
 
-  var S = { f: { status: 'Open' }, sort: 'modified desc', start: 0, rows: [], total: 0, sel: {}, lists: { priority: [], issue_type: [], issue_group: [] }, doc: null, dirty: false, busy: false, tz: null, meta: {}, lang: 'en', dark: false, ready: false };
+  var S = { f: { status: 'Open' }, sort: 'modified desc', start: 0, rows: [], total: 0, sel: {}, lists: { priority: [], issue_type: [], issue_group: [] }, doc: null, dirty: false, busy: false, tz: null, meta: {}, printFormat: 'Standard', lang: 'en', dark: false, ready: false };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return s === undefined || s === null ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -258,6 +260,7 @@ html.iss-dark body{background:#0b1519;}
     '$1, opened $2': '$1، فُتح في $2', 'Discard your changes?': 'تجاهل التعديلات؟', 'This issue has changes that are not saved.': 'في هذا الطلب تعديلات لم تُحفظ.', 'Discard changes': 'تجاهل التعديلات',
     'Created $1': 'تم إنشاء $1', 'Saved $1': 'تم حفظ $1', 'Fill in $1 first.': 'أدخل $1 أولًا.', 'a valid email in Raised by': 'بريدًا صحيحًا في مقدم الطلب',
     'Qty in item row $1': 'الكمية في صف الصنف $1', 'UOM in item row $1': 'الوحدة في صف الصنف $1', ', ': '، ',
+    'Print': 'طباعة', 'Download PDF': 'تنزيل PDF', 'Download Excel': 'تنزيل Excel',
     'Delete $1?': 'حذف $1؟', 'The issue is deleted permanently. This cannot be undone.': 'سيُحذف الطلب نهائيًا ولا يمكن التراجع عن ذلك.', 'Deleted $1': 'تم حذف $1'
   };
   var MONTHS = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] };
@@ -728,7 +731,7 @@ html.iss-dark body{background:#0b1519;}
   }
   function openDoc(name) {
     showDrawer(true);
-    $('iss-del').hidden = $('iss-desk').hidden = !name;
+    $('iss-del').hidden = $('iss-desk').hidden = $('iss-print').hidden = $('iss-pdf').hidden = !name;
     if (!name) {
       S.doc = { doctype: 'Issue', status: 'Open', posting_date: nowWall().split(' ')[0], accessories: [], items: [] };
       drawerHead(); setHash('new'); renderForm(); renderClock();
@@ -741,6 +744,10 @@ html.iss-dark body{background:#0b1519;}
     return api('GET', '/api/resource/Issue/' + encodeURIComponent(name)).then(function (j) {
       S.doc = j.data;
       $('iss-desk').href = '/desk#Form/Issue/' + encodeURIComponent(name);
+      /* the doctype's default print format (Customer Service Report Template), rendered by Frappe */
+      var pq = '?doctype=Issue&name=' + encodeURIComponent(name) + '&format=' + encodeURIComponent(S.printFormat) + '&no_letterhead=1';
+      $('iss-print').href = '/printview' + pq + '&trigger_print=1';
+      $('iss-pdf').href = '/api/method/frappe.utils.print_format.download_pdf' + pq;
       drawerHead(); renderForm(); renderClock();
     }).catch(function (e) { $('iss-dbody').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; $('iss-dsub').textContent = ''; });
   }
@@ -812,6 +819,28 @@ html.iss-dark body{background:#0b1519;}
     });
   }
   $('iss-save').onclick = function () { save(null); };
+  /* Excel of every issue matching the filters, via Frappe's report export (needs Export permission) */
+  var XLSX_FIELDS = ['name', 'subject', 'status', 'priority', 'issue_type', 'issue_group', 'raised_by', 'customer', 'customer_name', 'technician', 'posting_date', 'opening_date', 'total_time_spent'];
+  $('iss-xlsx').onclick = function () {
+    var btn = this, bt = String.fromCharCode(96);
+    var body = qs({ doctype: 'Issue', file_format_type: 'Excel', title: 'Issues', order_by: S.sort, filters: buildFilters(false),
+      fields: XLSX_FIELDS.map(function (f) { return bt + 'tabIssue' + bt + '.' + bt + f + bt; }) });
+    btn.disabled = true;
+    fetch('/api/method/frappe.desk.reportview.export_query', { method: 'POST', credentials: 'same-origin', body: body,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Frappe-CSRF-Token': (window.frappe && window.frappe.csrf_token) || '' } })
+      .then(function (r) {
+        if (r.ok) return r.blob();
+        return r.text().then(function (t) { var j = {}; try { j = JSON.parse(t); } catch (e) {} throw new Error(errText(j, r.status)); });
+      })
+      .then(function (b) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = 'Issues ' + nowWall().split(' ')[0] + '.xlsx';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
+      })
+      .catch(function (e) { toast(e.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  };
   $('iss-del').onclick = function () {
     var n = S.doc && S.doc.name; if (!n) return;
     ask(T('Delete $1?', [n]), T('The issue is deleted permanently. This cannot be undone.'), T('Delete issue'), function () {
@@ -853,6 +882,7 @@ html.iss-dark body{background:#0b1519;}
   function names(dt) { return getList(dt, ['name'], [], 'name asc', 0, 200).then(function (r) { return r.map(function (x) { return x.name; }); }).catch(function () { return []; }); }
   var tzReq = api('GET', '/api/method/frappe.client.get_time_zone').then(function (j) { S.tz = (j.message && j.message.time_zone) || null; }).catch(function () {});
   var metaReq = api('GET', '/api/method/frappe.desk.form.load.getdoctype?doctype=Issue').then(function (j) {
+    S.printFormat = (j.docs && j.docs[0] && j.docs[0].default_print_format) || 'Standard';
     (j.docs && j.docs[0] ? j.docs[0].fields : []).forEach(function (f) {
       if (f.depends_on || f.fetch_from || f.fieldtype === 'Link') S.meta[f.fieldname] = { dep: f.depends_on, fetch: f.fetch_from, ifEmpty: f.fetch_if_empty, opts: f.options };
     });
