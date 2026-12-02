@@ -1,16 +1,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<div id="iss-app">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<div id="iss-app" dir="ltr" lang="en">
 <style>
-#iss-app{--ink:#17212b;--muted:#7d7d7d;--paper:#f1f8fa;--line:rgba(133,134,134,.32);--sheet:#fff;--signal:#006375;--signal-d:#004a58;--signal-l:#e3f1f4;--accent:#8ec7d2;--lime:#94c120;--light:#afcd55;--neutral:#858686;--amber:#f59e0b;--danger:#b10000;
+#iss-app{--ink:#17212b;--muted:#7d7d7d;--paper:#f1f8fa;--line:rgba(133,134,134,.32);--sheet:#fff;--signal:#006375;--signal-d:#004a58;--signal-l:#e3f1f4;--signal-fg:#006375;--accent:#8ec7d2;--lime:#94c120;--light:#afcd55;--neutral:#858686;--amber:#f59e0b;--danger:#b10000;--danger-fg:#b10000;
   --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--num:"Barlow Condensed","Arial Narrow",sans-serif;
-  font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.45;max-width:1240px;margin:28px auto 48px;padding:0 16px;}
+  color-scheme:light;font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.45;max-width:1240px;margin:28px auto 48px;padding:0 16px;}
+#iss-app[dir=rtl]{--sans:"IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,Arial,sans-serif;}
+#iss-app.dark{--ink:#e4ecee;--muted:#a3adb0;--paper:#152329;--line:rgba(142,199,210,.18);--sheet:#0e1a1f;--signal-l:rgba(142,199,210,.14);--signal-fg:#8ec7d2;--danger-fg:#ff8a8a;color-scheme:dark;}
+html.iss-dark body{background:#0b1519;}
 #iss-app *{box-sizing:border-box;}
 #iss-app .n{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
-#iss-app a{color:var(--signal);}
+#iss-app a{color:var(--signal-fg);}
 /* header */
 #iss-app .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;}
-#iss-app .hd h1{font-family:var(--num);font-weight:600;font-size:40px;line-height:1;margin:0;letter-spacing:.005em;}
+#iss-app .hd h1{font-family:var(--num);font-weight:600;font-size:40px;line-height:1;margin:0;letter-spacing:.005em;color:var(--ink);}
+#iss-app[dir=rtl] .hd h1{font-family:var(--sans);font-size:32px;letter-spacing:0;}
 #iss-app .hd-act{display:flex;gap:8px;flex-wrap:wrap;}
 /* buttons */
 #iss-app .b{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:6px;padding:8px 14px;font:500 14px/1.2 var(--sans);cursor:pointer;text-decoration:none;}
@@ -19,27 +23,29 @@
 #iss-app .b-pri:hover{background:var(--signal-d);border-color:var(--signal-d);color:#fff;}
 #iss-app .b-stop{background:var(--danger);border-color:var(--danger);color:#fff;}
 #iss-app .b-stop:hover{background:#8a0000;color:#fff;}
-#iss-app .b-quiet{border-color:transparent;background:none;color:var(--danger);}
+#iss-app .b-quiet{border-color:transparent;background:none;color:var(--danger-fg);}
 #iss-app .b-sm{padding:5px 10px;font-size:13px;}
+#iss-app .b-ico{min-width:38px;padding:8px 10px;}
 #iss-app .b[disabled]{opacity:.5;cursor:not-allowed;}
-#iss-app :focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
+#iss-app :focus-visible{outline:2px solid var(--signal-fg);outline-offset:2px;}
 /* status strip */
 #iss-app .strip{display:flex;flex-wrap:wrap;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;}
-#iss-app .seg{flex:1 1 120px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border:0;border-right:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;}
-#iss-app .seg:last-child{border-right:0;}
+#iss-app .seg{flex:1 1 120px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;border:0;border-inline-end:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;}
+#iss-app .seg:last-child{border-inline-end:0;}
 #iss-app .seg:hover{background:var(--paper);}
-#iss-app .seg.on{background:var(--signal-l);box-shadow:inset 0 -3px 0 var(--signal);}
+#iss-app .seg.on{background:var(--signal-l);box-shadow:inset 0 -3px 0 var(--signal-fg);}
 #iss-app .seg-v{font-family:var(--num);font-weight:600;font-size:30px;line-height:1;}
 #iss-app .seg-l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;}
 #iss-app .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
 #iss-app .c-red{background:var(--danger);}#iss-app .c-orange{background:var(--amber);}#iss-app .c-yellow{background:var(--accent);}#iss-app .c-green{background:var(--lime);}#iss-app .c-grey{background:var(--neutral);}#iss-app .c-live{background:var(--signal);}
+#iss-app.dark .c-live{background:var(--accent);}
 /* panel */
 #iss-app .panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;}
 #iss-app .flt{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;padding:14px 14px 0;}
 #iss-app .flt2{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;padding:10px 14px 14px;align-items:end;}
 #iss-app .lbl{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px;font-weight:500;text-transform:none;letter-spacing:normal;}
-#iss-app input,#iss-app select,#iss-app textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:14px var(--sans);color:var(--ink);background:#fff;min-height:36px;}
-#iss-app input:focus,#iss-app select:focus,#iss-app textarea:focus{border-color:var(--signal);outline:none;box-shadow:0 0 0 3px var(--signal-l);}
+#iss-app input,#iss-app select,#iss-app textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:14px var(--sans);color:var(--ink);background:var(--sheet);min-height:36px;}
+#iss-app input:focus,#iss-app select:focus,#iss-app textarea:focus{border-color:var(--signal-fg);outline:none;box-shadow:0 0 0 3px var(--signal-l);}
 #iss-app input[disabled],#iss-app select[disabled]{background:var(--paper);color:var(--muted);}
 #iss-app input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--signal);cursor:pointer;}
 #iss-app .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap;}
@@ -48,35 +54,39 @@
 /* table */
 #iss-app .tw{overflow-x:auto;}
 #iss-app table.t{width:100%;border-collapse:collapse;}
-#iss-app .t th{position:sticky;top:0;background:var(--paper);text-align:left;font-size:12.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+#iss-app .t th{position:sticky;top:0;background:var(--paper);text-align:start;font-size:12.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
 #iss-app .t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
 #iss-app .t tbody tr{cursor:pointer;}
 #iss-app .t tbody tr:hover{background:var(--paper);}
 #iss-app .t tbody tr.sel{background:var(--signal-l);}
-#iss-app .t td.r,#iss-app .t th.r{text-align:right;}
+#iss-app .t td.r,#iss-app .t th.r{text-align:end;}
 #iss-app .subj{font-weight:600;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #iss-app .sub{font-size:12.5px;color:var(--muted);}
-#iss-app .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--paper);font-size:12px;color:var(--muted);}
+#iss-app .tag{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:var(--paper);font-size:12px;color:var(--muted);}
 #iss-app .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;}
 #iss-app .p-red{background:#f8e5e5;color:var(--danger);}#iss-app .p-orange{background:#fef3dc;color:#8a5600;}#iss-app .p-yellow{background:#e8f4f6;color:#00505f;}#iss-app .p-green{background:#eff6dc;color:#4b6410;}#iss-app .p-grey{background:#f0f0f0;color:#5c5d5d;}
+#iss-app.dark .p-red{background:rgba(177,0,0,.28);color:#ffb3b3;}#iss-app.dark .p-orange{background:rgba(245,158,11,.2);color:#fcd38a;}#iss-app.dark .p-yellow{background:rgba(142,199,210,.18);color:#c3e4ea;}#iss-app.dark .p-green{background:rgba(148,193,32,.2);color:#cbe58c;}#iss-app.dark .p-grey{background:rgba(133,134,134,.25);color:#d3d4d4;}
 #iss-app .tm{font-family:var(--num);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;}
-#iss-app .tm-live{color:var(--signal);font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+#iss-app .tm-live{color:var(--signal-fg);font-weight:600;display:inline-flex;align-items:center;gap:6px;}
 #iss-app .tm-none{color:var(--neutral);}
 #iss-app .pulse{animation:iss-pulse 1.6s ease-in-out infinite;}
 @keyframes iss-pulse{50%{opacity:.25}}
 #iss-app .msg{padding:40px 16px;text-align:center;color:var(--muted);}
-#iss-app .msg.err{color:var(--danger);}
+#iss-app .msg.err{color:var(--danger-fg);}
 #iss-app .sk td div{height:12px;border-radius:4px;background:var(--signal-l);}
 #iss-app .more{display:flex;justify-content:center;padding:12px;}
 /* drawer */
-#iss-app .ov{position:fixed;inset:0;background:rgba(23,33,43,.38);z-index:1040;opacity:0;pointer-events:none;transition:opacity .2s;}
+#iss-app .ov{position:fixed;inset:0;background:rgba(10,20,25,.45);z-index:1040;opacity:0;pointer-events:none;transition:opacity .2s;}
 #iss-app .ov.open{opacity:1;pointer-events:auto;}
-#iss-app .dr{position:fixed;top:0;right:0;height:100%;width:min(860px,100%);background:var(--sheet);z-index:1050;transform:translateX(100%);transition:transform .22s ease-out;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(23,33,43,.14);}
+#iss-app .dr{position:fixed;top:0;inset-inline-end:0;height:100%;width:min(860px,100%);background:var(--sheet);color:var(--ink);z-index:1050;transform:translateX(100%);transition:transform .22s ease-out;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(10,20,25,.18);}
+#iss-app[dir=rtl] .dr{box-shadow:10px 0 30px rgba(10,20,25,.18);}
+#iss-app[dir=rtl] .dr:not(.open){transform:translateX(-100%);}
 #iss-app .dr.open{transform:none;}
 #iss-app .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 22px 12px;}
-#iss-app .dh h2{font-size:20px;margin:0;font-weight:600;line-height:1.25;}
+#iss-app .dh h2{font-size:20px;margin:0;font-weight:600;line-height:1.25;color:var(--ink);}
 #iss-app .db{flex:1;overflow-y:auto;padding:0 22px 24px;}
 #iss-app .df{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--line);flex-wrap:wrap;}
+#iss-app .df .push{margin-inline-end:auto;}
 /* the timer: the one loud element */
 #iss-app .clock{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 22px 6px;padding:14px 18px;border-radius:10px;background:var(--paper);}
 #iss-app .clock.run{background:var(--signal);color:#fff;}
@@ -87,29 +97,29 @@
 /* form */
 #iss-app .sec{padding:16px 0;border-bottom:1px solid var(--line);}
 #iss-app .sec:last-child{border-bottom:0;}
-#iss-app .sec h3{font-size:15px;font-weight:600;margin:0 0 12px;}
+#iss-app .sec h3{font-size:15px;font-weight:600;margin:0 0 12px;color:var(--ink);}
 #iss-app .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
 #iss-app .fld.full{grid-column:1/-1;}
 #iss-app .fld.hide{display:none;}
-#iss-app .req:after{content:" *";color:var(--danger);}
-#iss-app .fld.bad input,#iss-app .fld.bad select,#iss-app .fld.bad .rte{border-color:var(--danger);}
-#iss-app .rte{border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:96px;background:#fff;overflow:auto;}
+#iss-app .req:after{content:" *";color:var(--danger-fg);}
+#iss-app .fld.bad input,#iss-app .fld.bad select,#iss-app .fld.bad .rte{border-color:var(--danger-fg);}
+#iss-app .rte{border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:96px;background:var(--sheet);overflow:auto;}
 #iss-app .hint{font-size:12.5px;color:var(--muted);margin-top:4px;}
 #iss-app .ct{width:100%;border-collapse:collapse;}
-#iss-app .ct th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:500;padding:6px;border-bottom:1px solid var(--line);}
+#iss-app .ct th{font-size:12.5px;color:var(--muted);text-align:start;font-weight:500;padding:6px;border-bottom:1px solid var(--line);}
 #iss-app .ct td{padding:4px;border-bottom:1px solid var(--line);}
 #iss-app .ct td.x{width:36px;text-align:center;}
 #iss-app .x button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;}
-#iss-app .x button:hover{color:var(--danger);}
+#iss-app .x button:hover{color:var(--danger-fg);}
 /* confirm + toast */
-#iss-app .mo{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1070;background:rgba(23,33,43,.45);padding:16px;}
+#iss-app .mo{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1070;background:rgba(10,20,25,.5);padding:16px;}
 #iss-app .mo.open{display:flex;}
-#iss-app .mb{background:#fff;border-radius:10px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 40px rgba(23,33,43,.25);}
-#iss-app .mb h4{margin:0 0 8px;font-size:17px;font-weight:600;}
+#iss-app .mb{background:var(--sheet);border:1px solid var(--line);border-radius:10px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 40px rgba(10,20,25,.3);}
+#iss-app .mb h4{margin:0 0 8px;font-size:17px;font-weight:600;color:var(--ink);}
 #iss-app .mb p{margin:0 0 18px;color:var(--muted);}
 #iss-app .ma{display:flex;justify-content:flex-end;gap:8px;}
-#iss-app .ts{position:fixed;bottom:20px;right:20px;z-index:1080;display:flex;flex-direction:column;gap:8px;}
-#iss-app .toast{background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;max-width:360px;box-shadow:0 8px 20px rgba(0,0,0,.2);}
+#iss-app .ts{position:fixed;bottom:20px;inset-inline-end:20px;z-index:1080;display:flex;flex-direction:column;gap:8px;}
+#iss-app .toast{background:#17212b;color:#fff;padding:10px 14px;border-radius:6px;max-width:360px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 20px rgba(0,0,0,.25);}
 #iss-app .toast.err{background:var(--danger);}
 #iss-app .toast.ok{background:var(--signal);}
 @media (prefers-reduced-motion:reduce){ #iss-app .pulse{animation:none;}#iss-app .dr,#iss-app .ov{transition:none;}}
@@ -122,78 +132,80 @@
   #iss-app .t thead{display:none;}
   #iss-app .t,#iss-app .t tbody,#iss-app .t tr,#iss-app .t td{display:block;width:100%;}
   #iss-app .t tr{padding:10px 12px;border-bottom:1px solid var(--line);}
-  #iss-app .t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:10px;text-align:left;}
+  #iss-app .t td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:10px;text-align:start;}
   #iss-app .t td[data-l]:before{content:attr(data-l);color:var(--muted);font-size:12.5px;}
   #iss-app .subj{max-width:none;white-space:normal;}
 }
 </style>
 
 <div class="hd">
-  <h1>Issues</h1>
+  <h1 data-t="Issues">Issues</h1>
   <div class="hd-act">
-    <a class="b" href="/desk#List/Issue/List">Open in Desk</a>
-    <button class="b b-pri" type="button" id="iss-new">New issue</button>
+    <button class="b" type="button" id="iss-lang" lang="ar">العربية</button>
+    <button class="b b-ico" type="button" id="iss-dark" aria-pressed="false" data-ta="Dark mode" aria-label="Dark mode">☾</button>
+    <a class="b" href="/desk#List/Issue/List" data-t="Open in Desk">Open in Desk</a>
+    <button class="b b-pri" type="button" id="iss-new" data-t="New issue">New issue</button>
   </div>
 </div>
 
-<div class="strip" id="iss-strip" role="group" aria-label="Filter by status"></div>
+<div class="strip" id="iss-strip" role="group" data-ta="Filter by status" aria-label="Filter by status"></div>
 
 <div class="panel">
   <div class="flt">
-    <div><label class="lbl" for="iss-q">Search</label><input id="iss-q" type="search" placeholder="Subject or issue number"></div>
-    <div><label class="lbl" for="iss-fs">Status</label><select id="iss-fs"></select></div>
-    <div><label class="lbl" for="iss-fp">Priority</label><select id="iss-fp"></select></div>
-    <div><label class="lbl" for="iss-ft">Issue type</label><select id="iss-ft"></select></div>
-    <div><label class="lbl" for="iss-fg">Issue group</label><select id="iss-fg"></select></div>
+    <div><label class="lbl" for="iss-q" data-t="Search">Search</label><input id="iss-q" type="search" data-tp="Subject or issue number" placeholder="Subject or issue number"></div>
+    <div><label class="lbl" for="iss-fs" data-t="Status">Status</label><select id="iss-fs"></select></div>
+    <div><label class="lbl" for="iss-fp" data-t="Priority">Priority</label><select id="iss-fp"></select></div>
+    <div><label class="lbl" for="iss-ft" data-t="Issue type">Issue type</label><select id="iss-ft"></select></div>
+    <div><label class="lbl" for="iss-fg" data-t="Issue group">Issue group</label><select id="iss-fg"></select></div>
   </div>
   <div class="flt2">
-    <div><label class="lbl" for="iss-fc">Customer</label><input id="iss-fc" list="iss-dl-fc" placeholder="Any customer" autocomplete="off"><datalist id="iss-dl-fc"></datalist></div>
-    <div><label class="lbl" for="iss-fte">Technician</label><input id="iss-fte" list="iss-dl-fte" placeholder="Any technician" autocomplete="off"><datalist id="iss-dl-fte"></datalist></div>
-    <div><label class="lbl" for="iss-ff">Opened from</label><input id="iss-ff" type="date"></div>
-    <div><label class="lbl" for="iss-fto">Opened to</label><input id="iss-fto" type="date"></div>
-    <div><button class="b" type="button" id="iss-clear">Clear filters</button></div>
+    <div><label class="lbl" for="iss-fc" data-t="Customer">Customer</label><input id="iss-fc" list="iss-dl-fc" data-tp="Any customer" placeholder="Any customer" autocomplete="off"><datalist id="iss-dl-fc"></datalist></div>
+    <div><label class="lbl" for="iss-fte" data-t="Technician">Technician</label><input id="iss-fte" list="iss-dl-fte" data-tp="Any technician" placeholder="Any technician" autocomplete="off"><datalist id="iss-dl-fte"></datalist></div>
+    <div><label class="lbl" for="iss-ff" data-t="Opened from">Opened from</label><input id="iss-ff" type="date"></div>
+    <div><label class="lbl" for="iss-fto" data-t="Opened to">Opened to</label><input id="iss-fto" type="date"></div>
+    <div><button class="b" type="button" id="iss-clear" data-t="Clear filters">Clear filters</button></div>
   </div>
   <div class="bar">
     <div class="bar-l" id="iss-bulk"></div>
-    <div class="bar-l"><label class="lbl" for="iss-sort" style="margin:0;">Sort by</label>
+    <div class="bar-l"><label class="lbl" for="iss-sort" style="margin:0;" data-t="Sort by">Sort by</label>
       <select id="iss-sort">
-        <option value="modified desc">Last updated</option>
-        <option value="creation desc">Newest</option>
-        <option value="creation asc">Oldest</option>
-        <option value="posting_date desc">Posting date</option>
-        <option value="total_time_spent desc">Time spent</option>
-        <option value="subject asc">Subject</option>
+        <option value="modified desc" data-t="Last updated">Last updated</option>
+        <option value="creation desc" data-t="Newest">Newest</option>
+        <option value="creation asc" data-t="Oldest">Oldest</option>
+        <option value="posting_date desc" data-t="Posting date">Posting date</option>
+        <option value="total_time_spent desc" data-t="Time spent">Time spent</option>
+        <option value="subject asc" data-t="Subject">Subject</option>
       </select></div>
   </div>
   <div class="tw">
     <table class="t">
       <thead><tr>
-        <th style="width:36px;"><input type="checkbox" id="iss-all" aria-label="Select all issues"></th>
-        <th>Subject</th><th>Status</th><th>Raised by</th><th>Issue type</th><th>Customer</th><th>Technician</th><th>Posting date</th><th class="r">Time</th>
+        <th style="width:36px;"><input type="checkbox" id="iss-all" data-ta="Select all issues" aria-label="Select all issues"></th>
+        <th data-t="Subject">Subject</th><th data-t="Status">Status</th><th data-t="Raised by">Raised by</th><th data-t="Issue type">Issue type</th><th data-t="Customer">Customer</th><th data-t="Technician">Technician</th><th data-t="Posting date">Posting date</th><th class="r" data-t="Time">Time</th>
       </tr></thead>
       <tbody id="iss-rows"></tbody>
     </table>
   </div>
-  <div class="more" id="iss-more" hidden><button class="b" type="button" id="iss-morebtn">Show more</button></div>
+  <div class="more" id="iss-more" hidden><button class="b" type="button" id="iss-morebtn" data-t="Show more">Show more</button></div>
 </div>
 
 <div class="ov" id="iss-ov"></div>
 <aside class="dr" id="iss-dr" aria-hidden="true" aria-labelledby="iss-dtitle">
-  <div class="dh"><div><h2 id="iss-dtitle">New issue</h2><div class="sub" id="iss-dsub"></div></div>
-    <button class="b b-sm" type="button" id="iss-close" aria-label="Close">✕</button></div>
+  <div class="dh"><div><h2 id="iss-dtitle"></h2><div class="sub" id="iss-dsub"></div></div>
+    <button class="b b-sm" type="button" id="iss-close" data-ta="Close" aria-label="Close">✕</button></div>
   <div id="iss-clock"></div>
   <div class="db" id="iss-dbody"></div>
   <div class="df">
-    <button class="b b-quiet" type="button" id="iss-del" style="margin-right:auto;" hidden>Delete issue</button>
-    <a class="b" id="iss-desk" href="#" target="_blank" rel="noopener" hidden>Open in Desk</a>
-    <button class="b" type="button" id="iss-cancel">Close</button>
-    <button class="b b-pri" type="button" id="iss-save">Save</button>
+    <button class="b b-quiet push" type="button" id="iss-del" data-t="Delete issue" hidden>Delete issue</button>
+    <a class="b" id="iss-desk" href="#" target="_blank" rel="noopener" data-t="Open in Desk" hidden>Open in Desk</a>
+    <button class="b" type="button" id="iss-cancel" data-t="Close">Close</button>
+    <button class="b b-pri" type="button" id="iss-save" data-t="Save">Save</button>
   </div>
 </aside>
 
 <div class="mo" id="iss-mo" role="dialog" aria-modal="true" aria-labelledby="iss-mt"><div class="mb">
   <h4 id="iss-mt"></h4><p id="iss-mm"></p>
-  <div class="ma"><button class="b" type="button" id="iss-mno">Cancel</button><button class="b b-pri" type="button" id="iss-myes">Confirm</button></div>
+  <div class="ma"><button class="b" type="button" id="iss-mno" data-t="Cancel">Cancel</button><button class="b b-pri" type="button" id="iss-myes">Confirm</button></div>
 </div></div>
 <div class="ts" id="iss-ts" aria-live="polite"></div>
 
@@ -207,12 +219,52 @@
   var PROJECT_REQ = ['Email / Web Support'];
   var SERIAL_REQ = ['Hardware Support', 'Warranty'];
 
-  var S = { f: { status: 'Open' }, sort: 'modified desc', start: 0, rows: [], total: 0, sel: {}, lists: { priority: [], issue_type: [], issue_group: [] }, doc: null, dirty: false, busy: false, tz: null, meta: {} };
+  var S = { f: { status: 'Open' }, sort: 'modified desc', start: 0, rows: [], total: 0, sel: {}, lists: { priority: [], issue_type: [], issue_group: [] }, doc: null, dirty: false, busy: false, tz: null, meta: {}, lang: 'en', dark: false, ready: false };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return s === undefined || s === null ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function enc(v) { return encodeURIComponent(typeof v === 'string' ? v : JSON.stringify(v)); }
   function qs(o) { var p = [], k; for (k in o) { if (o.hasOwnProperty(k) && o[k] !== undefined && o[k] !== null) p.push(k + '=' + enc(o[k])); } return p.join('&'); }
+  /* browser storage can throw (private mode, blocked cookies); preferences are optional */
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- language ---------- */
+  var AR = {
+    'Issues': 'طلبات الدعم', 'Open in Desk': 'فتح في النظام', 'New issue': 'طلب جديد', 'Search': 'بحث', 'Subject or issue number': 'الموضوع أو رقم الطلب',
+    'Status': 'الحالة', 'Priority': 'الأولوية', 'Issue type': 'نوع الطلب', 'Issue group': 'مجموعة الطلب', 'Customer': 'العميل', 'Any customer': 'كل العملاء',
+    'Technician': 'الفني', 'Any technician': 'كل الفنيين', 'Opened from': 'تاريخ الفتح من', 'Opened to': 'تاريخ الفتح إلى', 'Clear filters': 'مسح الفلاتر',
+    'Sort by': 'ترتيب حسب', 'Last updated': 'آخر تحديث', 'Newest': 'الأحدث', 'Oldest': 'الأقدم', 'Posting date': 'تاريخ الترحيل', 'Time spent': 'الوقت المستغرق',
+    'Subject': 'الموضوع', 'Raised by': 'مقدم الطلب', 'Time': 'الوقت', 'Select all issues': 'تحديد كل الطلبات', 'Show more': 'عرض المزيد', 'Close': 'إغلاق',
+    'Delete issue': 'حذف الطلب', 'Save': 'حفظ', 'Cancel': 'إلغاء', 'Confirm': 'تأكيد', 'Filter by status': 'تصفية حسب الحالة', 'Dark mode': 'الوضع الداكن',
+    'All statuses': 'كل الحالات', 'Any priority': 'كل الأولويات', 'Any type': 'كل الأنواع', 'Any group': 'كل المجموعات',
+    'Open': 'مفتوح', 'Replied': 'تم الرد', 'Hold': 'قيد الانتظار', 'Closed': 'مغلق', 'Low': 'منخفضة', 'Medium': 'متوسطة', 'High': 'عالية',
+    'Timer running': 'مؤقت يعمل', 'running': 'يعمل', 'No time logged': 'لا يوجد وقت مسجل', 'Showing $1 of $2': 'عرض $1 من $2', '$1 selected': 'تم تحديد $1',
+    'Set as Open': 'تعيين كمفتوح', 'Set as Closed': 'تعيين كمغلق', 'Clear selection': 'إلغاء التحديد',
+    'Set $1 issue(s) as $2?': 'تعيين $1 من الطلبات كـ«$2»؟', 'Their status changes to $1. Running timers are not stopped by bulk changes.': 'ستتغير حالتها إلى «$1». التغيير الجماعي لا يوقف المؤقتات العاملة.',
+    'Set $1 as $2': 'تم تعيين $1 كـ«$2»', 'No issues match these filters.': 'لا توجد طلبات تطابق هذه الفلاتر.', 'Create an issue': 'أنشئ طلبًا', 'or clear the filters.': 'أو امسح الفلاتر.',
+    'Log in': 'تسجيل الدخول', 'You are not logged in, or you do not have access to issues.': 'لم تسجّل الدخول، أو ليست لديك صلاحية على الطلبات.',
+    'The server returned an error ($1).': 'أعاد الخادم خطأ ($1).', 'Someone else changed this issue. Close it and open it again.': 'عدّل شخص آخر هذا الطلب. أغلقه وافتحه من جديد.',
+    'Issue': 'الطلب', 'Device': 'الجهاز', 'Description and customer information': 'الوصف ومعلومات العميل', 'Maintenance': 'الصيانة', 'Items': 'الأصناف', 'Resolution': 'الحل', 'Service level agreement': 'اتفاقية مستوى الخدمة',
+    'Customer name': 'اسم العميل', 'Raised by (email)': 'مقدم الطلب (البريد)', 'Completed by': 'أنجزه', 'Project': 'المشروع', 'Only projects of the selected customer': 'مشاريع العميل المحدد فقط',
+    'Contract': 'العقد', 'Only contracts of the selected customer': 'عقود العميل المحدد فقط', 'Company': 'الشركة', 'Serial no': 'الرقم التسلسلي', 'Maintenance status': 'حالة الصيانة',
+    'Item code': 'رمز الصنف', 'Item name': 'اسم الصنف', 'Item model': 'موديل الصنف', 'Maintenance cost': 'تكلفة الصيانة', 'Delivered date': 'تاريخ التسليم', 'Accessories': 'الملحقات', 'Accessory': 'ملحق',
+    'Qty': 'الكمية', 'UOM': 'الوحدة', 'Resolution details': 'تفاصيل الحل', 'Opening date': 'تاريخ الفتح', 'Opening time': 'وقت الفتح', 'Resolution date': 'تاريخ الحل',
+    'Agreement': 'الاتفاقية', 'Fulfilled': 'حالة الالتزام', 'Response by': 'الرد قبل', 'Resolution by': 'الحل قبل',
+    'No rows yet.': 'لا توجد صفوف بعد.', 'Add row': 'إضافة صف', 'Remove row $1': 'حذف الصف $1', 'Remove': 'حذف',
+    'This session. Total': 'هذه الجلسة. الإجمالي', 'Total time spent': 'إجمالي الوقت المستغرق', 'No time logged yet': 'لم يُسجَّل وقت بعد', 'Closed issues cannot start a timer.': 'لا يمكن تشغيل مؤقت لطلب مغلق.',
+    'Start timer': 'تشغيل المؤقت', 'Stop timer': 'إيقاف المؤقت', 'Timer started': 'بدأ المؤقت', 'Timer stopped': 'توقف المؤقت',
+    'Fill in the subject, customer and issue type, then save.': 'أدخل الموضوع والعميل ونوع الطلب، ثم احفظ.', 'Loading…': 'جارٍ التحميل…', 'Loading issue…': 'جارٍ تحميل الطلب…',
+    '$1, opened $2': '$1، فُتح في $2', 'Discard your changes?': 'تجاهل التعديلات؟', 'This issue has changes that are not saved.': 'في هذا الطلب تعديلات لم تُحفظ.', 'Discard changes': 'تجاهل التعديلات',
+    'Created $1': 'تم إنشاء $1', 'Saved $1': 'تم حفظ $1', 'Fill in $1 first.': 'أدخل $1 أولًا.', 'a valid email in Raised by': 'بريدًا صحيحًا في مقدم الطلب',
+    'Qty in item row $1': 'الكمية في صف الصنف $1', 'UOM in item row $1': 'الوحدة في صف الصنف $1', ', ': '، ',
+    'Delete $1?': 'حذف $1؟', 'The issue is deleted permanently. This cannot be undone.': 'سيُحذف الطلب نهائيًا ولا يمكن التراجع عن ذلك.', 'Deleted $1': 'تم حذف $1'
+  };
+  var MONTHS = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'] };
+  function T(s, args) {
+    var out = (S.lang === 'ar' && AR[s]) || s;
+    return args ? out.replace(/\$(\d)/g, function (m, n) { return args[n - 1]; }) : out;
+  }
 
   /* ---------- API ---------- */
   function errText(j, status) {
@@ -221,9 +273,9 @@
       if (j._server_messages) JSON.parse(j._server_messages).forEach(function (m) { try { m = JSON.parse(m); m = m.message || m; } catch (e) {} out.push(String(m).replace(/<[^>]+>/g, '')); });
     } catch (e) {}
     if (!out.length && j.exception) out.push(String(j.exception).split(':').slice(1).join(':') || j.exception);
-    if (!out.length && j.exc_type === 'TimestampMismatchError') out.push('Someone else changed this issue. Close it and open it again.');
+    if (!out.length && j.exc_type === 'TimestampMismatchError') out.push(T('Someone else changed this issue. Close it and open it again.'));
     if (!out.length && j.exc_type) out.push(j.exc_type);
-    if (!out.length) out.push(status === 403 ? 'You are not logged in, or you do not have access to issues.' : 'The server returned an error (' + status + ').');
+    if (!out.length) out.push(status === 403 ? T('You are not logged in, or you do not have access to issues.') : T('The server returned an error ($1).', [status]));
     return out.join(' ');
   }
   function api(method, url, body) {
@@ -302,12 +354,12 @@
   function fmtDate(v) {
     if (!v) return '';
     var p = String(v).split(' ')[0].split('-'); if (p.length < 3) return v;
-    return parseInt(p[2], 10) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][parseInt(p[1], 10) - 1] + ' ' + p[0];
+    return parseInt(p[2], 10) + ' ' + MONTHS[S.lang][parseInt(p[1], 10) - 1] + ' ' + p[0];
   }
   function timeCell(d) {
     var base = hoursToSec(d.total_time_spent);
-    if (d.timer_started_on) return '<span class="tm tm-live"><span class="dot c-live pulse" aria-hidden="true"></span><span data-run="' + esc(d.timer_started_on) + '" data-base="' + base + '">' + dur(base + elapsedSec(d.timer_started_on)) + '</span><span class="sub" style="font-family:var(--sans);font-size:12px;">running</span></span>';
-    return base ? '<span class="tm">' + dur(base) + '</span>' : '<span class="tm tm-none" aria-label="No time logged">–</span>';
+    if (d.timer_started_on) return '<span class="tm tm-live"><span class="dot c-live pulse" aria-hidden="true"></span><span data-run="' + esc(d.timer_started_on) + '" data-base="' + base + '">' + dur(base + elapsedSec(d.timer_started_on)) + '</span><span class="sub" style="font-family:var(--sans);font-size:12px;">' + T('running') + '</span></span>';
+    return base ? '<span class="tm">' + dur(base) + '</span>' : '<span class="tm tm-none" aria-label="' + T('No time logged') + '">–</span>';
   }
 
   /* ---------- link autocomplete ---------- */
@@ -325,8 +377,15 @@
   }
 
   /* ---------- filters ---------- */
-  function opts(sel, values, anyLabel, current) {
-    sel.innerHTML = (anyLabel !== null ? '<option value="">' + esc(anyLabel) + '</option>' : '') + values.map(function (v) { return '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  /* tr: show translated labels while keeping the English values the server expects */
+  function opts(sel, values, anyLabel, current, tr) {
+    sel.innerHTML = (anyLabel !== null ? '<option value="">' + esc(anyLabel) + '</option>' : '') + values.map(function (v) { return '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(tr ? T(v) : v) + '</option>'; }).join('');
+  }
+  function fillFilters() {
+    opts($('iss-fs'), STATUSES, T('All statuses'), S.f.status, true);
+    opts($('iss-fp'), S.lists.priority, T('Any priority'), S.f.priority, true);
+    opts($('iss-ft'), S.lists.issue_type, T('Any type'), S.f.issue_type);
+    opts($('iss-fg'), S.lists.issue_group, T('Any group'), S.f.issue_group);
   }
   function buildFilters(skipStatus) {
     var f = [], F = S.f, q = (F.q || '').trim();
@@ -367,7 +426,7 @@
       var segs = [['Open', 'orange', c[0]], ['Replied', 'grey', c[1]], ['Hold', 'grey', c[2]], ['Closed', 'green', c[3]], ['running', 'live', c[4]]];
       $('iss-strip').innerHTML = segs.map(function (s) {
         var on = s[0] === 'running' ? !!S.f.running : (!S.f.running && S.f.status === s[0]);
-        return '<button type="button" class="seg' + (on ? ' on' : '') + '" data-k="' + s[0] + '" aria-pressed="' + on + '"><span class="seg-v">' + s[2] + '</span><span class="seg-l"><span class="dot c-' + s[1] + '"></span>' + (s[0] === 'running' ? 'Timer running' : s[0]) + '</span></button>';
+        return '<button type="button" class="seg' + (on ? ' on' : '') + '" data-k="' + s[0] + '" aria-pressed="' + on + '"><span class="seg-v">' + s[2] + '</span><span class="seg-l"><span class="dot c-' + s[1] + '"></span>' + T(s[0] === 'running' ? 'Timer running' : s[0]) + '</span></button>';
       }).join('');
     }).catch(function () { $('iss-strip').innerHTML = ''; });
   }
@@ -382,35 +441,35 @@
   function load(reset) {
     if (reset) {
       S.start = 0; S.rows = []; S.sel = {}; loadStrip();
-      var r = '', i; for (i = 0; i < 5; i++) r += '<tr class="sk"><td></td><td><div style="width:70%"></div></td><td><div style="width:50%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:50%"></div></td><td><div style="width:40%;margin-left:auto"></div></td></tr>';
+      var r = '', i; for (i = 0; i < 5; i++) r += '<tr class="sk"><td></td><td><div style="width:70%"></div></td><td><div style="width:50%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:60%"></div></td><td><div style="width:50%"></div></td><td><div style="width:40%;margin-inline-start:auto"></div></td></tr>';
       $('iss-rows').innerHTML = r;
     }
     var filters = buildFilters(false);
     Promise.all([getList('Issue', LIST_FIELDS, filters, S.sort, S.start, PAGE), reset ? getCount(filters) : Promise.resolve(S.total)]).then(function (res) {
-      S.rows = S.rows.concat(res[0]); S.total = res[1]; S.start += res[0].length;
+      S.rows = S.rows.concat(res[0]); S.total = res[1]; S.start += res[0].length; S.ready = true;
       renderRows();
     }).catch(function (e) {
-      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg err">' + esc(e.message) + (e.status === 403 ? ' <a href="/login?redirect-to=' + encodeURIComponent(location.pathname) + '">Log in</a>' : '') + '</td></tr>';
+      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg err">' + esc(e.message) + (e.status === 403 ? ' <a href="/login?redirect-to=' + encodeURIComponent(location.pathname) + '">' + T('Log in') + '</a>' : '') + '</td></tr>';
       $('iss-bulk').textContent = ''; $('iss-more').hidden = true;
     });
   }
   function renderRows() {
     if (!S.rows.length) {
-      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg">No issues match these filters. <a href="#" id="iss-empty-new">Create an issue</a> or clear the filters.</td></tr>';
+      $('iss-rows').innerHTML = '<tr><td colspan="9" class="msg">' + T('No issues match these filters.') + ' <a href="#" id="iss-empty-new">' + T('Create an issue') + '</a> ' + T('or clear the filters.') + '</td></tr>';
       $('iss-empty-new').onclick = function (e) { e.preventDefault(); openDoc(null); };
     } else {
       $('iss-rows').innerHTML = S.rows.map(function (d) {
         var c = indicator(d), sel = S.sel[d.name];
         return '<tr data-n="' + esc(d.name) + '"' + (sel ? ' class="sel"' : '') + '>' +
-          '<td><input type="checkbox" class="ck" aria-label="Select ' + esc(d.name) + '"' + (sel ? ' checked' : '') + '></td>' +
-          '<td data-l="Subject"><div><div class="subj" title="' + esc(d.subject) + '">' + esc(d.subject) + '</div><div class="sub">' + esc(d.name) + (d.issue_group ? '<span class="tag">' + esc(d.issue_group) + '</span>' : '') + '</div></div></td>' +
-          '<td data-l="Status"><span class="pill p-' + c + '"><span class="dot c-' + c + '"></span>' + esc(d.status) + (d.status === 'Open' ? ' (' + esc(d.priority || 'Medium') + ')' : '') + '</span></td>' +
-          '<td data-l="Raised by">' + esc(d.raised_by) + '</td>' +
-          '<td data-l="Issue type">' + esc(d.issue_type) + '</td>' +
-          '<td data-l="Customer">' + esc(d.customer_name || d.customer) + '</td>' +
-          '<td data-l="Technician">' + esc(d.technician) + '</td>' +
-          '<td data-l="Posting date">' + esc(fmtDate(d.posting_date || d.opening_date)) + '</td>' +
-          '<td data-l="Time" class="r">' + timeCell(d) + '</td></tr>';
+          '<td><input type="checkbox" class="ck" aria-label="' + esc(d.name) + '"' + (sel ? ' checked' : '') + '></td>' +
+          '<td data-l="' + T('Subject') + '"><div><div class="subj" title="' + esc(d.subject) + '">' + esc(d.subject) + '</div><div class="sub">' + esc(d.name) + (d.issue_group ? '<span class="tag">' + esc(d.issue_group) + '</span>' : '') + '</div></div></td>' +
+          '<td data-l="' + T('Status') + '"><span class="pill p-' + c + '"><span class="dot c-' + c + '"></span>' + esc(T(d.status)) + (d.status === 'Open' ? ' (' + esc(T(d.priority || 'Medium')) + ')' : '') + '</span></td>' +
+          '<td data-l="' + T('Raised by') + '">' + esc(d.raised_by) + '</td>' +
+          '<td data-l="' + T('Issue type') + '">' + esc(d.issue_type) + '</td>' +
+          '<td data-l="' + T('Customer') + '">' + esc(d.customer_name || d.customer) + '</td>' +
+          '<td data-l="' + T('Technician') + '">' + esc(d.technician) + '</td>' +
+          '<td data-l="' + T('Posting date') + '">' + esc(fmtDate(d.posting_date || d.opening_date)) + '</td>' +
+          '<td data-l="' + T('Time') + '" class="r">' + timeCell(d) + '</td></tr>';
       }).join('');
     }
     $('iss-more').hidden = S.rows.length >= S.total;
@@ -419,19 +478,19 @@
   function renderBulk() {
     var n = Object.keys(S.sel).length;
     $('iss-all').checked = n > 0 && n === S.rows.length;
-    if (!n) { $('iss-bulk').innerHTML = '<span>Showing ' + S.rows.length + ' of ' + S.total + '</span>'; return; }
-    $('iss-bulk').innerHTML = '<span><b>' + n + '</b> selected</span>' +
-      '<button type="button" class="b b-sm" data-st="Open">Set as Open</button>' +
-      '<button type="button" class="b b-sm" data-st="Closed">Set as Closed</button>' +
-      '<button type="button" class="b b-sm" data-st="">Clear selection</button>';
+    if (!n) { $('iss-bulk').innerHTML = '<span>' + T('Showing $1 of $2', [S.rows.length, S.total]) + '</span>'; return; }
+    $('iss-bulk').innerHTML = '<span>' + T('$1 selected', ['<b>' + n + '</b>']) + '</span>' +
+      '<button type="button" class="b b-sm" data-st="Open">' + T('Set as Open') + '</button>' +
+      '<button type="button" class="b b-sm" data-st="Closed">' + T('Set as Closed') + '</button>' +
+      '<button type="button" class="b b-sm" data-st="">' + T('Clear selection') + '</button>';
   }
   $('iss-bulk').addEventListener('click', function (e) {
     var b = e.target; if (!b.hasAttribute || !b.hasAttribute('data-st')) return;
     var st = b.getAttribute('data-st'), names = Object.keys(S.sel);
     if (!st) { S.sel = {}; renderRows(); return; }
-    ask('Set ' + names.length + (names.length === 1 ? ' issue' : ' issues') + ' as ' + st + '?', 'Their status changes to ' + st + '. Running timers are not stopped by bulk changes.', 'Set as ' + st, function () {
+    ask(T('Set $1 issue(s) as $2?', [names.length, T(st)]), T('Their status changes to $1. Running timers are not stopped by bulk changes.', [T(st)]), T(st === 'Open' ? 'Set as Open' : 'Set as Closed'), function () {
       api('POST', '/api/method/erpnext.support.doctype.issue.issue.set_multiple_status', { names: JSON.stringify(names), status: st })
-        .then(function () { toast('Set ' + names.length + ' as ' + st, 'ok'); load(true); })
+        .then(function () { toast(T('Set $1 as $2', [names.length, T(st)]), 'ok'); load(true); })
         .catch(function (er) { toast(er.message, 'err'); });
     });
   });
@@ -453,8 +512,7 @@
       ['priority', 'Priority', 'select'], ['status', 'Status', 'select'],
       ['raised_by', 'Raised by (email)', 'data', { type: 'email' }], ['technician', 'Technician', 'link', { dt: 'User' }],
       ['completed_by', 'Completed by', 'link', { dt: 'User' }], ['project', 'Project', 'link', { dt: 'Project', hint: 'Only projects of the selected customer' }],
-      ['contract', 'Contract', 'link', { dt: 'Contract' }], ['company', 'Company', 'link', { dt: 'Company' }],
-      ['issue_split_from', 'Split from issue', 'ro']
+      ['contract', 'Contract', 'link', { dt: 'Contract', hint: 'Only contracts of the selected customer' }], ['company', 'Company', 'link', { dt: 'Company' }]
     ]],
     ['Device', [
       ['serial_no', 'Serial no', 'link', { dt: 'Serial No' }], ['maintenance_status', 'Maintenance status', 'ro'],
@@ -470,7 +528,7 @@
     ['Resolution', [
       ['resolution_details', 'Resolution details', 'html', { full: 1 }],
       ['opening_date', 'Opening date', 'ro'], ['opening_time', 'Opening time', 'ro'],
-      ['first_responded_on', 'First responded on', 'ro'], ['resolution_date', 'Resolution date', 'ro']
+      ['resolution_date', 'Resolution date', 'ro']
     ]],
     ['Service level agreement', [
       ['service_level_agreement', 'Agreement', 'ro'], ['agreement_fulfilled', 'Fulfilled', 'ro'],
@@ -482,16 +540,16 @@
 
   function fid(fn) { return 'iss-f-' + fn; }
   function fieldHtml(f, d) {
-    var fn = f[0], lbl = f[1], t = f[2], o = f[3] || {}, v = d[fn], h, id = fid(fn);
+    var fn = f[0], lbl = f[1] ? T(f[1]) : '', t = f[2], o = f[3] || {}, v = d[fn], h, id = fid(fn);
     if (v === undefined || v === null) v = '';
     if (t === 'table') return '<div class="fld full" id="iss-w-' + fn + '">' + (lbl ? '<span class="lbl">' + esc(lbl) + '</span>' : '') + '<div id="' + id + '"></div></div>';
     if (t === 'ro') h = '<input id="' + id + '" value="' + esc(/date/.test(fn) && String(v).length <= 10 ? fmtDate(v) : v) + '" disabled>';
     else if (t === 'select') h = '<select id="' + id + '"></select>';
-    else if (t === 'html') h = '<div class="rte" id="' + id + '" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(lbl || 'Text') + '"></div>';
+    else if (t === 'html') h = '<div class="rte" id="' + id + '" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(lbl || T('Description and customer information')) + '"></div>';
     else if (t === 'text') h = '<textarea id="' + id + '" rows="3">' + esc(v) + '</textarea>';
     else if (t === 'link') h = '<input id="' + id + '" list="' + id + '-dl" value="' + esc(v) + '" autocomplete="off"><datalist id="' + id + '-dl"></datalist>';
     else h = '<input id="' + id + '" type="' + (t === 'date' ? 'date' : t === 'float' ? 'number' : (o.type || 'text')) + '"' + (t === 'float' ? ' step="any"' : '') + ' value="' + esc(v) + '">';
-    return '<div class="fld' + (o.full ? ' full' : '') + '" id="iss-w-' + fn + '">' + (lbl ? '<label class="lbl' + (o.reqd ? ' req' : '') + '" for="' + id + '">' + esc(lbl) + '</label>' : '') + h + (o.hint ? '<div class="hint">' + esc(o.hint) + '</div>' : '') + '</div>';
+    return '<div class="fld' + (o.full ? ' full' : '') + '" id="iss-w-' + fn + '">' + (lbl ? '<label class="lbl' + (o.reqd ? ' req' : '') + '" for="' + id + '">' + esc(lbl) + '</label>' : '') + h + (o.hint ? '<div class="hint">' + esc(T(o.hint)) + '</div>' : '') + '</div>';
   }
   function val(fn) {
     var el = $(fid(fn)); if (!el) return S.doc ? S.doc[fn] : undefined;
@@ -503,15 +561,16 @@
     var d = S.doc;
     $('iss-dbody').innerHTML = SECTIONS.map(function (s) {
       if (s[2] && !s[2](d)) return '';
-      return '<section class="sec"><h3>' + esc(s[0]) + '</h3><div class="g">' + s[1].map(function (f) { return fieldHtml(f, d); }).join('') + '</div></section>';
+      return '<section class="sec"><h3>' + esc(T(s[0])) + '</h3><div class="g">' + s[1].map(function (f) { return fieldHtml(f, d); }).join('') + '</div></section>';
     }).join('');
     $(fid('description')).innerHTML = d.description || '';
     $(fid('resolution_details')).innerHTML = d.resolution_details || '';
     opts($(fid('issue_type')), S.lists.issue_type, '', d.issue_type || '');
-    opts($(fid('priority')), S.lists.priority, '', d.priority || '');
-    opts($(fid('status')), STATUSES, null, d.status || 'Open');
-    ['customer', 'technician', 'completed_by', 'contract', 'company', 'serial_no', 'item_code'].forEach(function (fn) { bindLink($(fid(fn)), $(fid(fn) + '-dl'), FIELD[fn][3].dt); });
+    opts($(fid('priority')), S.lists.priority, '', d.priority || '', true);
+    opts($(fid('status')), STATUSES, null, d.status || 'Open', true);
+    ['customer', 'technician', 'completed_by', 'company', 'serial_no', 'item_code'].forEach(function (fn) { bindLink($(fid(fn)), $(fid(fn) + '-dl'), FIELD[fn][3].dt); });
     bindLink($(fid('project')), $(fid('project') + '-dl'), 'Project', function () { return { customer: val('customer') || '' }; });
+    bindLink($(fid('contract')), $(fid('contract') + '-dl'), 'Contract', function () { return { party_type: 'Customer', party_name: val('customer') || '' }; });
     renderTable('accessories'); renderTable('items');
     applyRules(false);
 
@@ -519,6 +578,7 @@
     on('issue_type', function () { applyRules(true); });
     on('customer', function () {
       if (val('project')) setVal('project', '');
+      if (val('contract')) setVal('contract', '');
       if (!val('customer')) { setVal('customer_name', ''); return; }
       getValue('Customer', val('customer'), ['customer_name']).then(function (m) { setVal('customer_name', m.customer_name || ''); }).catch(function () {});
     });
@@ -597,18 +657,17 @@
   /* ---------- child tables ---------- */
   function renderTable(fn) {
     var cols = FIELD[fn][3].cols, rows = S.doc[fn] || (S.doc[fn] = []), box = $(fid(fn));
-    var h = '<table class="ct"><thead><tr>' + cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '<th><span hidden>Remove</span></th></tr></thead><tbody>';
-    if (!rows.length) h += '<tr><td colspan="' + (cols.length + 1) + '" class="sub" style="padding:10px 6px;">No rows yet.</td></tr>';
+    var h = '<table class="ct"><thead><tr>' + cols.map(function (c) { return '<th>' + esc(T(c[1])) + '</th>'; }).join('') + '<th><span hidden>' + T('Remove') + '</span></th></tr></thead><tbody>';
+    if (!rows.length) h += '<tr><td colspan="' + (cols.length + 1) + '" class="sub" style="padding:10px 6px;">' + T('No rows yet.') + '</td></tr>';
     rows.forEach(function (r, i) {
       h += '<tr>' + cols.map(function (c) {
-        var v = r[c[0]], id = 'iss-c-' + fn + '-' + i + '-' + c[0], at = ' data-i="' + i + '" data-c="' + c[0] + '" aria-label="' + esc(c[1]) + ' row ' + (i + 1) + '"';
+        var v = r[c[0]], id = 'iss-c-' + fn + '-' + i + '-' + c[0], at = ' data-i="' + i + '" data-c="' + c[0] + '" aria-label="' + esc(T(c[1])) + ' ' + (i + 1) + '"';
         if (v === undefined || v === null) v = '';
-        if (c[2] === 'ro') return '<td><input id="' + id + '" value="' + esc(v) + '" disabled aria-label="' + esc(c[1]) + '"></td>';
         if (c[2] === 'link') return '<td><input id="' + id + '"' + at + ' list="' + id + '-dl" value="' + esc(v) + '" autocomplete="off"><datalist id="' + id + '-dl"></datalist></td>';
         return '<td><input id="' + id + '"' + at + (c[2] === 'float' ? ' type="number" step="any"' : '') + ' value="' + esc(v) + '"></td>';
-      }).join('') + '<td class="x"><button type="button" data-rm="' + i + '" aria-label="Remove row ' + (i + 1) + '">×</button></td></tr>';
+      }).join('') + '<td class="x"><button type="button" data-rm="' + i + '" aria-label="' + T('Remove row $1', [i + 1]) + '">×</button></td></tr>';
     });
-    box.innerHTML = h + '</tbody></table><div style="margin-top:8px;"><button type="button" class="b b-sm" data-add="1">Add row</button></div>';
+    box.innerHTML = h + '</tbody></table><div style="margin-top:8px;"><button type="button" class="b b-sm" data-add="1">' + T('Add row') + '</button></div>';
     cols.forEach(function (c) {
       if (c[2] === 'link') rows.forEach(function (r, i) { var id = 'iss-c-' + fn + '-' + i + '-' + c[0]; bindLink($(id), $(id + '-dl'), c[3]); });
     });
@@ -639,58 +698,61 @@
     var base = hoursToSec(d.total_time_spent), run = d.timer_started_on, closed = (val('status') || d.status) === 'Closed', h;
     if (run) {
       h = '<div class="clock run"><div><div class="clock-v" data-run="' + esc(run) + '" data-base="0" aria-live="off">' + dur(elapsedSec(run)) + '</div>' +
-        '<div class="clock-s"><span class="dot pulse" aria-hidden="true"></span>This session. Total <span class="n" data-run="' + esc(run) + '" data-base="' + base + '">' + dur(base + elapsedSec(run)) + '</span></div></div>' +
-        '<button type="button" class="b b-stop" id="iss-timer">Stop timer</button></div>';
+        '<div class="clock-s"><span class="dot pulse" aria-hidden="true"></span>' + T('This session. Total') + ' <span class="n" data-run="' + esc(run) + '" data-base="' + base + '">' + dur(base + elapsedSec(run)) + '</span></div></div>' +
+        '<button type="button" class="b b-stop" id="iss-timer">' + T('Stop timer') + '</button></div>';
     } else {
-      h = '<div class="clock"><div><div class="clock-v">' + dur(base) + '</div><div class="clock-s">' + (base ? 'Total time spent' : 'No time logged yet') + '</div></div>' +
-        (closed ? '<span class="sub">Closed issues cannot start a timer.</span>' : '<button type="button" class="b b-pri" id="iss-timer">Start timer</button>') + '</div>';
+      h = '<div class="clock"><div><div class="clock-v">' + dur(base) + '</div><div class="clock-s">' + T(base ? 'Total time spent' : 'No time logged yet') + '</div></div>' +
+        (closed ? '<span class="sub">' + T('Closed issues cannot start a timer.') + '</span>' : '<button type="button" class="b b-pri" id="iss-timer">' + T('Start timer') + '</button>') + '</div>';
     }
     box.innerHTML = h;
     var b = $('iss-timer');
     if (b) b.onclick = function () {
-      if (run) save({ total_time_spent: (parseFloat(d.total_time_spent) || 0) + elapsedSec(run) / 3600, timer_started_on: null }, 'Timer stopped');
-      else save({ timer_started_on: nowWall() }, 'Timer started');
+      if (run) save({ total_time_spent: (parseFloat(d.total_time_spent) || 0) + elapsedSec(run) / 3600, timer_started_on: null }, T('Timer stopped'));
+      else save({ timer_started_on: nowWall() }, T('Timer started'));
     };
   }
 
   /* ---------- drawer ---------- */
   function setHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { location.hash = h || ''; } }
+  function drawerOpen() { return $('iss-dr').className === 'dr open'; }
   function showDrawer(on) {
     $('iss-dr').className = 'dr' + (on ? ' open' : ''); $('iss-ov').className = 'ov' + (on ? ' open' : '');
     $('iss-dr').setAttribute('aria-hidden', on ? 'false' : 'true');
     document.body.style.overflow = on ? 'hidden' : '';
   }
+  function drawerHead() {
+    var d = S.doc;
+    if (!d || !d.name) { $('iss-dtitle').textContent = T('New issue'); $('iss-dsub').textContent = T('Fill in the subject, customer and issue type, then save.'); return; }
+    $('iss-dtitle').textContent = d.subject || d.name;
+    $('iss-dsub').textContent = T('$1, opened $2', [d.name, fmtDate(d.opening_date)]);
+  }
   function openDoc(name) {
     showDrawer(true);
     $('iss-del').hidden = $('iss-desk').hidden = !name;
     if (!name) {
-      var t = nowWall().split(' ')[0];
-      S.doc = { doctype: 'Issue', status: 'Open', posting_date: t, accessories: [], items: [] };
-      $('iss-dtitle').textContent = 'New issue'; $('iss-dsub').textContent = 'Fill in the subject, customer and issue type, then save.';
-      setHash('new'); renderForm(); renderClock();
+      S.doc = { doctype: 'Issue', status: 'Open', posting_date: nowWall().split(' ')[0], accessories: [], items: [] };
+      drawerHead(); setHash('new'); renderForm(); renderClock();
       setTimeout(function () { $(fid('subject')).focus(); }, 250);
       return;
     }
-    $('iss-dtitle').textContent = name; $('iss-dsub').textContent = 'Loading…'; $('iss-clock').innerHTML = '';
-    $('iss-dbody').innerHTML = '<div class="msg">Loading issue…</div>';
+    $('iss-dtitle').textContent = name; $('iss-dsub').textContent = T('Loading…'); $('iss-clock').innerHTML = '';
+    $('iss-dbody').innerHTML = '<div class="msg">' + T('Loading issue…') + '</div>';
     setHash('issue=' + encodeURIComponent(name));
     return api('GET', '/api/resource/Issue/' + encodeURIComponent(name)).then(function (j) {
       S.doc = j.data;
-      $('iss-dtitle').textContent = S.doc.subject || name;
-      $('iss-dsub').textContent = name + ', opened ' + fmtDate(S.doc.opening_date);
       $('iss-desk').href = '/desk#Form/Issue/' + encodeURIComponent(name);
-      renderForm(); renderClock();
+      drawerHead(); renderForm(); renderClock();
     }).catch(function (e) { $('iss-dbody').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; $('iss-dsub').textContent = ''; });
   }
   function closeDrawer(force) {
-    if (S.dirty && !force) { ask('Discard your changes?', 'This issue has changes that are not saved.', 'Discard changes', function () { closeDrawer(true); }); return; }
+    if (S.dirty && !force) { ask(T('Discard your changes?'), T('This issue has changes that are not saved.'), T('Discard changes'), function () { closeDrawer(true); }); return; }
     S.dirty = false; showDrawer(false); setHash('');
   }
   $('iss-new').onclick = function () { openDoc(null); };
   $('iss-close').onclick = $('iss-cancel').onclick = $('iss-ov').onclick = function () { closeDrawer(false); };
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if ($('iss-mo').className === 'mo open') closeAsk(); else if ($('iss-dr').className === 'dr open') closeDrawer(false);
+    if ($('iss-mo').className === 'mo open') closeAsk(); else if (drawerOpen()) closeDrawer(false);
   });
 
   /* ---------- save ---------- */
@@ -720,17 +782,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('#iss-dbody .fld.bad'), function (w) { w.className = w.className.replace(' bad', ''); });
     Object.keys(FIELD).forEach(function (fn) {
       var f = FIELD[fn], w = $('iss-w-' + fn);
-      if (w && w.className.indexOf(' hide') < 0 && ((f[3] && f[3].reqd) || w.getAttribute('data-req') === '1') && !data[fn]) { miss.push(f[1]); w.className += ' bad'; }
+      if (w && w.className.indexOf(' hide') < 0 && ((f[3] && f[3].reqd) || w.getAttribute('data-req') === '1') && !data[fn]) { miss.push(T(f[1])); w.className += ' bad'; }
     });
-    if (data.raised_by && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.raised_by)) { miss.push('a valid email in Raised by'); $('iss-w-raised_by').className += ' bad'; }
-    data.items.forEach(function (r, i) { if (!(r.qty > 0)) miss.push('Qty in item row ' + (i + 1)); if (!r.uom) miss.push('UOM in item row ' + (i + 1)); });
+    if (data.raised_by && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.raised_by)) { miss.push(T('a valid email in Raised by')); $('iss-w-raised_by').className += ' bad'; }
+    data.items.forEach(function (r, i) { if (!(r.qty > 0)) miss.push(T('Qty in item row $1', [i + 1])); if (!r.uom) miss.push(T('UOM in item row $1', [i + 1])); });
     return miss;
   }
   /* extra: timer fields from Start or Stop; null for the Save button */
   function save(extra, okMsg) {
     if (!S.doc || S.busy) return;
     var data = collect(), miss = validate(data), k;
-    if (miss.length) { toast('Fill in ' + miss.join(', ') + ' first.', 'err'); return; }
+    if (miss.length) { toast(T('Fill in $1 first.', [miss.join(T(', '))]), 'err'); return; }
     for (k in extra) if (extra.hasOwnProperty(k)) data[k] = extra[k];
     /* Issue-Client: closing the issue stops a running timer */
     if (!extra && data.status === 'Closed' && S.doc.timer_started_on) {
@@ -742,7 +804,7 @@
     var req = isNew ? api('POST', '/api/resource/Issue', (data.doctype = 'Issue', data))
       : api('PUT', '/api/resource/Issue/' + encodeURIComponent(S.doc.name), (data.modified = S.doc.modified, data));
     req.then(function (j) {
-      toast(okMsg || (isNew ? 'Created ' : 'Saved ') + j.data.name, 'ok');
+      toast(okMsg || T(isNew ? 'Created $1' : 'Saved $1', [j.data.name]), 'ok');
       S.dirty = false; S.busy = false; load(true); return openDoc(j.data.name);
     }).catch(function (e) {
       S.busy = false; btns.forEach(function (b) { if (b) b.disabled = false; });
@@ -752,12 +814,42 @@
   $('iss-save').onclick = function () { save(null); };
   $('iss-del').onclick = function () {
     var n = S.doc && S.doc.name; if (!n) return;
-    ask('Delete ' + n + '?', 'The issue is deleted permanently. This cannot be undone.', 'Delete issue', function () {
-      api('DELETE', '/api/resource/Issue/' + encodeURIComponent(n)).then(function () { toast('Deleted ' + n, 'ok'); closeDrawer(true); load(true); }).catch(function (e) { toast(e.message, 'err'); });
+    ask(T('Delete $1?', [n]), T('The issue is deleted permanently. This cannot be undone.'), T('Delete issue'), function () {
+      api('DELETE', '/api/resource/Issue/' + encodeURIComponent(n)).then(function () { toast(T('Deleted $1', [n]), 'ok'); closeDrawer(true); load(true); }).catch(function (e) { toast(e.message, 'err'); });
     });
   };
 
+  /* ---------- language + dark mode ---------- */
+  function applyStatic() {
+    var app = $('iss-app');
+    app.setAttribute('dir', S.lang === 'ar' ? 'rtl' : 'ltr'); app.setAttribute('lang', S.lang);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-t]'), function (el) { el.textContent = T(el.getAttribute('data-t')); });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-tp]'), function (el) { el.placeholder = T(el.getAttribute('data-tp')); });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-ta]'), function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-ta'))); });
+    $('iss-lang').textContent = S.lang === 'ar' ? 'English' : 'العربية';
+    $('iss-lang').setAttribute('lang', S.lang === 'ar' ? 'en' : 'ar');
+    $('iss-myes').textContent = T('Confirm');
+  }
+  function applyTheme() {
+    $('iss-app').className = S.dark ? 'dark' : '';
+    document.documentElement.className = document.documentElement.className.replace(/\s*iss-dark/g, '') + (S.dark ? ' iss-dark' : '');
+    $('iss-dark').setAttribute('aria-pressed', S.dark ? 'true' : 'false');
+    $('iss-dark').textContent = S.dark ? '☀' : '☾';
+  }
+  $('iss-lang').onclick = function () {
+    var open = drawerOpen() && S.doc && $(fid('subject')), keep, k, dirty = S.dirty;
+    if (open) { keep = collect(); for (k in keep) if (keep.hasOwnProperty(k)) S.doc[k] = keep[k]; }
+    S.lang = S.lang === 'ar' ? 'en' : 'ar'; lsSet('iss_lang', S.lang);
+    applyStatic(); fillFilters(); loadStrip();
+    if (S.ready) renderRows();
+    if (open) { drawerHead(); renderForm(); renderClock(); S.dirty = dirty; }
+  };
+  $('iss-dark').onclick = function () { S.dark = !S.dark; lsSet('iss_dark', S.dark ? '1' : '0'); applyTheme(); };
+
   /* ---------- start ---------- */
+  S.lang = lsGet('iss_lang') === 'ar' ? 'ar' : 'en';
+  S.dark = lsGet('iss_dark') ? lsGet('iss_dark') === '1' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  applyStatic(); applyTheme();
   function names(dt) { return getList(dt, ['name'], [], 'name asc', 0, 200).then(function (r) { return r.map(function (x) { return x.name; }); }).catch(function () { return []; }); }
   var tzReq = api('GET', '/api/method/frappe.client.get_time_zone').then(function (j) { S.tz = (j.message && j.message.time_zone) || null; }).catch(function () {});
   var metaReq = api('GET', '/api/method/frappe.desk.form.load.getdoctype?doctype=Issue').then(function (j) {
@@ -767,8 +859,7 @@
   }).catch(function () {});
   Promise.all([names('Issue Priority'), names('Issue Type'), names('Issue Group'), tzReq, metaReq]).then(function (r) {
     S.lists.priority = r[0]; S.lists.issue_type = r[1]; S.lists.issue_group = r[2];
-    opts($('iss-fs'), STATUSES, 'All statuses', S.f.status);
-    opts($('iss-fp'), r[0], 'Any priority'); opts($('iss-ft'), r[1], 'Any type'); opts($('iss-fg'), r[2], 'Any group');
+    fillFilters();
     load(true);
     var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
     if (h === 'new') openDoc(null); else if (h.indexOf('issue=') === 0) openDoc(h.slice(6));
